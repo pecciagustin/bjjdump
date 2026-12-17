@@ -23,7 +23,7 @@ GitHub Actions            →  carrusel PNG + web + Instagram
 | `aprobadas/` | Piezas aprobadas por la Edición (listas para publicar) |
 | `descartadas/` | Piezas rechazadas, con el motivo en el campo `editor` |
 | `registro/` | Una línea por pieza procesada, por mes |
-| `plantillas/` | Plantilla HTML de carruseles (1080×1350) |
+| `plantillas/` | Plantillas HTML: carrusel (1080×1350) y portada web (1200×750), con sus fuentes |
 | `scripts/` | `render_carrusel.py`: aprobadas → PNG |
 | `salida/` | PNG generados (no se versiona) |
 | `web/` | Web en Astro; lee `aprobadas/` y los carruseles |

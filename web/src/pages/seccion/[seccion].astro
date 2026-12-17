@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { piezas, SECCIONES, url, fechaLarga } from "../../lib/piezas.js";
+import { piezas, SECCIONES, url, fechaCorta } from "../../lib/piezas.js";
 
 export function getStaticPaths() {
   return Object.keys(SECCIONES).map((seccion) => ({ params: { seccion } }));
@@ -8,39 +8,59 @@ export function getStaticPaths() {
 const { seccion } = Astro.params;
 const sec = SECCIONES[seccion];
 const lista = piezas().filter((p) => p.seccion === seccion);
+const otras = piezas().filter((p) => p.seccion !== seccion).slice(0, 5);
 ---
-<Base titulo={sec.nombre} descripcion={sec.desc}>
-  <section class="wrap" style={`--c:${sec.color}`}>
+<Base titulo={sec.nombre} descripcion={sec.desc} activa={seccion}>
+  <div class="wrap">
     <header class="cab">
-      <span class="tag">{sec.nombre}</span>
       <h1>{sec.nombre}</h1>
       <p>{sec.desc}</p>
     </header>
-    {lista.length === 0 ? (
-      <p class="vacio">Todavía no hay piezas en esta sección.</p>
-    ) : (
-      <div class="grid">
-        {lista.map((p) => (
-          <article>
-            <a href={url(p.id)}>{p.slides[0] && <img src={p.slides[0]} alt="" width="1080" height="1350" loading="lazy" />}</a>
-            <h2><a href={url(p.id)}>{p.titular}</a></h2>
-            <p class="f">{fechaLarga(p.fecha)}</p>
+    <div class="cols">
+      <div>
+        {lista.length === 0 ? (
+          <p class="vacio">Todavía no hay piezas en esta sección. Vuelve mañana: la redacción publica todos los días.</p>
+        ) : lista.map((p) => (
+          <article class="row">
+            <a class="th" href={url(p.id)}>{p.portada && <img src={p.portada} alt="" width="1200" height="750" loading="lazy" />}</a>
+            <div>
+              <span class="kick">{sec.nombre}</span>
+              <h2><a href={url(p.id)}>{p.titular}</a></h2>
+              <p>{p.bajada}</p>
+              <time datetime={p.fecha}>{fechaCorta(p.fecha)}</time>
+            </div>
           </article>
         ))}
       </div>
-    )}
-  </section>
+      <aside>
+        <h2 class="h-sec">En otras secciones</h2>
+        <ol class="rank">
+          {otras.map((o, i) => (
+            <li><span class="n">{String(i + 1).padStart(2, "0")}</span><div><a class="kick" href={url(`seccion/${o.seccion}`)}>{o.sec.nombre}</a><a class="t" href={url(o.id)}>{o.titular}</a></div></li>
+          ))}
+        </ol>
+      </aside>
+    </div>
+  </div>
 </Base>
 
 <style>
-  .cab { padding: 48px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
-  h1 { font: italic 900 clamp(44px, 7vw, 84px)/1 Inter; letter-spacing: -.03em; margin: 16px 0 10px; color: var(--c); }
-  .cab p { color: #d8d3ca; font-size: 19px; margin: 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 40px 28px; }
-  img { border-radius: 5px; margin-bottom: 14px; }
-  h2 { font: 800 21px/1.2 Inter; margin: 0 0 6px; }
-  h2 a { text-decoration: none; }
-  h2 a:hover { color: var(--c); }
-  .f { color: var(--mut); font-size: 14px; margin: 0; }
-  .vacio { color: var(--mut); }
+  .cab { padding: 34px 0 26px; }
+  h1 { font: 700 clamp(44px, 7vw, 76px)/1 var(--cond); text-transform: uppercase; margin: 0 0 8px; }
+  h1::after { content: ""; display: block; width: 56px; height: 5px; background: var(--red); margin-top: 12px; }
+  .cab p { color: #444; font-size: 18px; margin: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; margin-top: 18px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .row { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 22px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 560px) { .row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 14px; } .row p { display: none; } }
+  .th img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .row h2 { font: 700 24px/1.1 var(--cond); margin: 8px 0 6px; }
+  .row h2 a:hover, .rank .t:hover { color: var(--red); }
+  .row p { margin: 0 0 8px; color: #555; font-size: 15px; line-height: 1.5; }
+  time { font-size: 12px; color: var(--mut); }
+  .vacio { color: var(--mut); font-size: 17px; }
+  .rank { list-style: none; margin: 0; padding: 0; }
+  .rank li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .n { font: 700 30px/1 var(--cond); color: var(--red); }
+  .rank .t { display: block; font: 600 15px/1.3 Inter; margin-top: 6px; }
 </style>

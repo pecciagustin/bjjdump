@@ -1,10 +1,10 @@
-"""Renderiza los carruseles de las piezas aprobadas a PNG (1080x1350).
+"""Renderiza los carruseles (PNG 1080x1350) y la portada web (JPG 1200x750) de las piezas aprobadas.
 
 Uso:
     python scripts/render_carrusel.py                # todas las piezas de aprobadas/
     python scripts/render_carrusel.py <id> [<id>...] # solo esas piezas
 
-Salida: salida/carruseles/<id>/01.png, 02.png, ...
+Salida: salida/carruseles/<id>/01.png, 02.png, ... y salida/portadas/<id>.jpg
 Requiere: pip install playwright && playwright install chromium
 """
 import json
@@ -15,8 +15,10 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 PLANTILLA = RAIZ / "plantillas" / "carrusel.html"
+PLANTILLA_PORTADA = RAIZ / "plantillas" / "portada.html"
 APROBADAS = RAIZ / "aprobadas"
 SALIDA = RAIZ / "salida" / "carruseles"
+SALIDA_PORTADAS = RAIZ / "salida" / "portadas"
 
 
 def piezas(ids):
@@ -46,6 +48,18 @@ def main():
             for i in range(slides.count()):
                 slides.nth(i).screenshot(path=str(destino / f"{i + 1:02d}.png"))
             print(f"{pieza['id']}: {slides.count()} slides")
+
+        # portada web: la primera slide como tarjeta sobre fondo de marca
+        SALIDA_PORTADAS.mkdir(parents=True, exist_ok=True)
+        portada = navegador.new_page(viewport={"width": 1200, "height": 750})
+        portada.goto(PLANTILLA_PORTADA.as_uri())
+        for pieza in lista:
+            primera = SALIDA / pieza["id"] / "01.png"
+            eco = next((s.get("titulo") for s in pieza["carrusel"]["slides"] if s.get("tipo") == "portada"), pieza["titular"])
+            portada.evaluate("d => window.dibujar(d)", {"img": primera.as_uri(), "eco": f"{eco} {eco}"})
+            portada.evaluate("document.fonts.ready")
+            portada.locator(".p").screenshot(path=str(SALIDA_PORTADAS / f"{pieza['id']}.jpg"), type="jpeg", quality=86)
+        print(f"{len(lista)} portadas web")
         navegador.close()
 
 
