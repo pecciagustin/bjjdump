@@ -131,6 +131,11 @@
       if (e.tipo === "cierre") h = `<div class="zona cierre"><img src="marca/logo-blanco.png" alt=""><div class="seg">Síguenos @bjjdump</div><div class="web">${esc(e.texto || "Todas las notas en la web")}</div></div>`;
       return `<section class="esc abs" data-i="${i}">${h}</section>`;
     }).join("");
+    // las cifras grandes nunca se salen de la pantalla
+    document.querySelectorAll(".num").forEach(n => {
+      const largo = n.dataset.num.length;
+      n.style.fontSize = Math.min(380, Math.floor(930 / (largo * 0.5))) + "px";
+    });
   };
 
   // anima las palabras de un bloque, apareciendo entre t0 y t1 (karaoke)
@@ -160,7 +165,11 @@
   }
 
   function numeroEn(str, x) {
-    // cuenta cada número del texto desde 0 hasta su valor
+    // marcadores y cifras ("3-0", "250") cuentan desde 0; fechas y textos ("12 DIC") entran letra a letra
+    if (/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(str)) {
+      const k = Math.ceil(str.length * cl(x * 1.6));
+      return esc(str.slice(0, k)) + `<span style="opacity:0">${esc(str.slice(k))}</span>`;
+    }
     return esc(str).replace(/\d+/g, n => String(Math.round(Number(n) * outC(x))));
   }
 
