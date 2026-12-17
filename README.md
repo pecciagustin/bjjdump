@@ -50,6 +50,6 @@ Si existe un archivo `PAUSA` en la raíz, ninguna tarea redacta ni publica.
 - [x] Web (Astro + GitHub Pages): https://pecciagustin.github.io/bjjdump
 - [x] Workflows de GitHub Actions (publicar web, validar piezas)
 - [x] Filtro de lista negra + tests
-- [x] Publicación en Instagram (workflow listo; se activa con los secrets IG_TOKEN e IG_USER_ID)
+- [x] Publicación en Instagram (workflow listo; se activa con los secrets IG_TOKEN —token de usuario del sistema, no caduca— e IG_USER_ID)
 - [ ] Reels (Remotion + Piper)
 - [x] Tareas programadas: Redacción 8:40 y Edición 9:10 (Madrid)

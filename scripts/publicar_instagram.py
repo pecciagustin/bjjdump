@@ -1,11 +1,13 @@
 """Publica en Instagram los carruseles de las piezas aprobadas que todavía no se publicaron.
 
-Usa la Instagram API con login de Instagram (graph.instagram.com). Las imágenes tienen que estar
-en una URL pública: GitHub Pages las sirve en <BASE_URL>/ig/<id>/NN.jpg.
+Usa la API de Instagram con inicio de sesión unificado (Graph API de Facebook) y un token de usuario
+del sistema del portfolio comercial, que no caduca. Las imágenes tienen que estar en una URL pública:
+GitHub Pages las sirve en <BASE_URL>/ig/<id>/NN.jpg.
 
 Variables de entorno:
-  IG_TOKEN      token de acceso de larga duración (GitHub Secret)
-  IG_USER_ID    id de la cuenta profesional de Instagram (GitHub Secret)
+  IG_TOKEN      token de usuario del sistema con instagram_basic e instagram_content_publish (GitHub Secret)
+  IG_USER_ID    id de la cuenta de Instagram de empresa (GitHub Secret)
+  IG_API        por defecto https://graph.facebook.com/v26.0
   BASE_URL      por defecto https://pecciagustin.github.io/bjjdump
   MAX_POSTS     máximo de publicaciones por ejecución (por defecto 3)
   MAX_DIAS      no publica piezas con más de estos días (por defecto 2)
@@ -25,7 +27,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 REGISTRO = RAIZ / "registro" / "instagram.json"
-API = "https://graph.instagram.com/v26.0"
+API = os.environ.get("IG_API", "https://graph.facebook.com/v26.0").rstrip("/")
 
 TOKEN = os.environ.get("IG_TOKEN", "")
 USUARIO = os.environ.get("IG_USER_ID", "")
