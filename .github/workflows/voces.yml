@@ -1,0 +1,33 @@
+name: Muestras de voz
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/muestras_voz.py, config/pronunciacion.json]
+permissions:
+  contents: write
+jobs:
+  muestras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Descargar voces
+        run: |
+          sudo apt-get install -y ffmpeg
+          pip install piper-tts numpy playwright
+          mkdir -p modelos
+          hf=https://huggingface.co/rhasspy/piper-voices/resolve/main/es
+          for v in es_ES/davefx/medium es_ES/sharvard/medium es_ES/carlfm/x_low es_MX/ald/medium es_MX/claude/high es_AR/daniela/high; do
+            n=$(echo $v | awk -F/ '{print $1"-"$2"-"$3}')
+            curl -fsSL -o modelos/$n.onnx "$hf/$v/$n.onnx" && curl -fsSL -o modelos/$n.onnx.json "$hf/$v/$n.onnx.json" || rm -f modelos/$n.onnx*
+          done
+          ls modelos
+      - run: python scripts/muestras_voz.py
+      - name: Subir a la rama voces-muestra
+        run: |
+          cd salida/muestras && git init -q -b voces-muestra && git add -A
+          git -c user.name="BJJ DUMP" -c user.email="bjjdump@users.noreply.github.com" commit -qm "Muestras de voz"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voces-muestra

@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import re
 import wave
 from pathlib import Path
 
@@ -38,7 +39,7 @@ MAX_DIAS = int(os.environ.get("MAX_DIAS", "2"))
 SIN_VOZ = os.environ.get("PERMITIR_SIN_VOZ") == "1"
 FPS = 30
 SR = 44100
-CIERRE_VOZ = "Síguenos en BJJ DUMP."
+CIERRE_VOZ = "¡Síguenos en BJJ DUMP!"
 
 
 # ---------- guion ----------
@@ -88,21 +89,64 @@ INICIO_VOZ = {"gancho": 0.15, "cierre": 0.35}
 
 # ---------- audio ----------
 
+PRONUNCIACION = {k: v for k, v in json.loads((RAIZ / "config" / "pronunciacion.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+# ajustes de la voz (se pueden cambiar sin tocar código)
+VOZ_RITMO = float(os.environ.get("VOZ_RITMO", "0.95"))       # >1 más lento, <1 más rápido
+VOZ_EXPRESION = float(os.environ.get("VOZ_EXPRESION", "0.8"))  # variación de entonación (Piper: 0.667)
+VOZ_CADENCIA = float(os.environ.get("VOZ_CADENCIA", "0.95"))  # variación de duración de sílabas (Piper: 0.8)
+VOZ_HABLANTE = os.environ.get("VOZ_HABLANTE")                  # para modelos con varias voces
+PAUSA_FRASE = 0.16
+
+
+def pronunciar(texto: str) -> str:
+    """Reescribe siglas y palabras en inglés tal como deben sonar en español."""
+    t = texto.replace("*", "")
+    for k in sorted(PRONUNCIACION, key=len, reverse=True):
+        t = re.sub(rf"(?<![\w@]){re.escape(k)}(?!\w)", PRONUNCIACION[k], t, flags=re.IGNORECASE)
+    t = re.sub(r"(\d+)\s*-\s*(\d+)", r"\1 a \2", t)  # marcadores: 5-3 -> 5 a 3
+    return t
+
+
+def frases(texto: str) -> list[str]:
+    # una frase por síntesis: Piper entona mejor el final de cada oración (sube en las preguntas)
+    partes = re.findall(r"[¿¡]?[^.!?]+[.!?]*", texto)
+    return [p.strip() for p in partes if p.strip()]
+
+
+def recortar(x: np.ndarray, umbral=0.01) -> np.ndarray:
+    idx = np.where(np.abs(x) > umbral)[0]
+    if len(idx) == 0:
+        return x
+    a, b = max(0, idx[0] - 400), min(len(x), idx[-1] + 2000)
+    return x[a:b]
+
+
 def sintetizar(texto: str, voice) -> np.ndarray:
+    texto = pronunciar(texto)
     if voice is None:
         n = max(1.2, len(texto.split()) / 2.7)
         return np.zeros(int(n * SR), dtype=np.float32)
     from piper import SynthesisConfig
 
-    with tempfile.NamedTemporaryFile(suffix=".wav") as f:
-        with wave.open(f.name, "wb") as wf:
-            voice.synthesize_wav(texto, wf, syn_config=SynthesisConfig(length_scale=0.88))
-        with wave.open(f.name, "rb") as wf:
-            sr = wf.getframerate()
-            datos = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-    # remuestreo lineal a 44,1 kHz
-    x_nuevo = np.linspace(0, len(datos) - 1, int(len(datos) * SR / sr))
-    return np.interp(x_nuevo, np.arange(len(datos)), datos).astype(np.float32)
+    cfg = SynthesisConfig(length_scale=VOZ_RITMO, noise_scale=VOZ_EXPRESION, noise_w_scale=VOZ_CADENCIA,
+                          speaker_id=int(VOZ_HABLANTE) if VOZ_HABLANTE else None)
+    trozos = []
+    for fr in frases(texto):
+        with tempfile.NamedTemporaryFile(suffix=".wav") as f:
+            with wave.open(f.name, "wb") as wf:
+                voice.synthesize_wav(fr, wf, syn_config=cfg)
+            with wave.open(f.name, "rb") as wf:
+                sr = wf.getframerate()
+                datos = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        x_nuevo = np.linspace(0, len(datos) - 1, int(len(datos) * SR / sr))  # remuestreo a 44,1 kHz
+        trozos.append(recortar(np.interp(x_nuevo, np.arange(len(datos)), datos).astype(np.float32)))
+        trozos.append(np.zeros(int(PAUSA_FRASE * SR), dtype=np.float32))
+    voz = np.concatenate(trozos[:-1]) if trozos else np.zeros(1, dtype=np.float32)
+    # un poco de presencia: realce suave de medios-agudos y normalizado
+    realce = np.concatenate([[0], np.diff(voz)]) * 0.35
+    voz = voz + realce
+    pico = np.max(np.abs(voz)) or 1
+    return (voz / pico * 0.9).astype(np.float32)
 
 
 RNG = np.random.default_rng(7)
