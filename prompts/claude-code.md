@@ -1,6 +1,8 @@
-# Prompt para Claude Code — fase 2 de BJJ DUMP
+# Prompts para Claude Code — BJJ DUMP
 
-Pégalo en Claude Code abierto dentro de este repo.
+> Fase 2 (web, workflows, filtro) **ya está hecha** (17/12/2026). Sigue con la fase 3, más abajo.
+
+## Fase 2 (hecha, se deja como referencia)
 
 ```
 Este repo es BJJ DUMP, un medio de BJJ en español 100% automatizado y con costo 0 €. Lee primero README.md, config/ y prompts/.
