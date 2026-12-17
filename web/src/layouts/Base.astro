@@ -1,0 +1,65 @@
+---
+import { SECCIONES, url } from "../lib/piezas.js";
+const { titulo, descripcion = "Noticias, resultados, polémicas y humor del BJJ internacional, en español.", imagen } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · BJJ DUMP` : "BJJ DUMP — BJJ internacional en español";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tituloCompleto}</title>
+  <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={tituloCompleto} />
+  <meta property="og:description" content={descripcion} />
+  {imagen && <meta property="og:image" content={new URL(imagen, Astro.site)} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="BJJ DUMP" href={url("rss.xml")} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,900&display=swap" rel="stylesheet" />
+  <style is:global>
+    :root { color-scheme: dark; --bg: #0d0d0d; --ink: #f4f1ea; --mut: #9a958c; --line: #262422; --acc: #d7ff3a; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
+    a { color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .tag { display: inline-block; background: var(--c, var(--acc)); color: #0d0d0d; font: 800 12px/1 Inter; letter-spacing: .08em; text-transform: uppercase; padding: 7px 9px 6px; border-radius: 3px; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  </style>
+  <style>
+    .top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgb(13 13 13 / .92); backdrop-filter: blur(8px); z-index: 10; }
+    .bar { display: flex; align-items: center; gap: 28px; height: 64px; }
+    .logo { font: italic 900 28px/1 Inter; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+    .logo span { color: var(--acc); }
+    nav { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; font: 700 14px/1 Inter; }
+    nav::-webkit-scrollbar { display: none; }
+    @media (max-width: 700px) { .bar { flex-wrap: wrap; height: auto; gap: 0; padding-top: 14px; } nav { flex: 1 0 100%; } nav a { padding: 14px 0; } }
+    nav a { flex: none; text-decoration: none; color: var(--mut); white-space: nowrap; padding: 22px 0; border-bottom: 2px solid transparent; }
+    nav a:hover { color: var(--ink); border-color: var(--c); }
+    footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 40px 0 60px; color: var(--mut); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; }
+    footer p { margin: 0; max-width: 60ch; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="logo" href={url("")}>BJJ <span>DUMP</span></a>
+      <nav aria-label="Secciones">
+        {Object.entries(SECCIONES).map(([k, s]) => <a href={url(`seccion/${k}`)} style={`--c:${s.color}`}>{s.nombre}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer>
+    <div class="wrap">
+      <p>BJJ DUMP es un medio automatizado: las piezas las busca, verifica y redacta una IA, con dos fuentes por dato o una fuente oficial. Si ves un error, avísanos y lo corregimos.</p>
+      <p><a href={url("rss.xml")}>RSS</a> · <a href="https://instagram.com/bjjdump">Instagram @bjjdump</a></p>
+    </div>
+  </footer>
+</body>
+</html>

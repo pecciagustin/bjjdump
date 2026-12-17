@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import { piezas, SECCIONES, url, fechaLarga } from "../../lib/piezas.js";
+
+export function getStaticPaths() {
+  return Object.keys(SECCIONES).map((seccion) => ({ params: { seccion } }));
+}
+const { seccion } = Astro.params;
+const sec = SECCIONES[seccion];
+const lista = piezas().filter((p) => p.seccion === seccion);
+---
+<Base titulo={sec.nombre} descripcion={sec.desc}>
+  <section class="wrap" style={`--c:${sec.color}`}>
+    <header class="cab">
+      <span class="tag">{sec.nombre}</span>
+      <h1>{sec.nombre}</h1>
+      <p>{sec.desc}</p>
+    </header>
+    {lista.length === 0 ? (
+      <p class="vacio">Todavía no hay piezas en esta sección.</p>
+    ) : (
+      <div class="grid">
+        {lista.map((p) => (
+          <article>
+            <a href={url(p.id)}>{p.slides[0] && <img src={p.slides[0]} alt="" width="1080" height="1350" loading="lazy" />}</a>
+            <h2><a href={url(p.id)}>{p.titular}</a></h2>
+            <p class="f">{fechaLarga(p.fecha)}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>
+
+<style>
+  .cab { padding: 48px 0 36px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  h1 { font: italic 900 clamp(44px, 7vw, 84px)/1 Inter; letter-spacing: -.03em; margin: 16px 0 10px; color: var(--c); }
+  .cab p { color: #d8d3ca; font-size: 19px; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 40px 28px; }
+  img { border-radius: 5px; margin-bottom: 14px; }
+  h2 { font: 800 21px/1.2 Inter; margin: 0 0 6px; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { color: var(--c); }
+  .f { color: var(--mut); font-size: 14px; margin: 0; }
+  .vacio { color: var(--mut); }
+</style>

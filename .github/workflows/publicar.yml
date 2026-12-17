@@ -1,0 +1,106 @@
+# Construye y publica la web de BJJ DUMP en GitHub Pages.
+# Corre con cada push a main que toque contenido o código, y a mano desde la pestaña Actions.
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "aprobadas/**"
+      - "web/**"
+      - "plantillas/**"
+      - "scripts/**"
+      - "config/**"
+      - ".github/workflows/publicar.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pausa: ${{ steps.pausa.outputs.pausa }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: ¿Está en pausa?
+        id: pausa
+        run: |
+          if [ -f PAUSA ]; then
+            echo "pausa=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Existe el archivo PAUSA: no se publica nada."
+          else
+            echo "pausa=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v7
+        if: steps.pausa.outputs.pausa == 'false'
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias de Python y fuentes
+        if: steps.pausa.outputs.pausa == 'false'
+        run: |
+          pip install playwright jsonschema
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y fonts-inter || echo "::warning::No se pudo instalar fonts-inter"
+
+      - name: Validar piezas
+        if: steps.pausa.outputs.pausa == 'false'
+        run: python scripts/validar.py aprobadas
+
+      - name: Filtro de lista negra
+        if: steps.pausa.outputs.pausa == 'false'
+        run: python scripts/filtro.py
+
+      - name: Tests del filtro
+        if: steps.pausa.outputs.pausa == 'false'
+        run: python -m unittest discover tests
+
+      - name: Renderizar carruseles
+        if: steps.pausa.outputs.pausa == 'false'
+        run: |
+          python scripts/render_carrusel.py
+          mkdir -p web/public/carruseles
+          cp -r salida/carruseles/. web/public/carruseles/
+
+      - uses: actions/setup-node@v7
+        if: steps.pausa.outputs.pausa == 'false'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Construir la web
+        if: steps.pausa.outputs.pausa == 'false'
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/configure-pages@v6
+        if: steps.pausa.outputs.pausa == 'false'
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pausa.outputs.pausa == 'false'
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pausa == 'false'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

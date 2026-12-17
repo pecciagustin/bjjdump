@@ -1,0 +1,23 @@
+# Valida las piezas que deja la Redacción en pendientes/ y corre los tests.
+name: Validar piezas
+
+on:
+  push:
+    paths:
+      - "pendientes/**"
+      - "config/**"
+      - "scripts/**"
+      - "tests/**"
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - run: python scripts/validar.py pendientes aprobadas
+      - run: python -m unittest discover tests

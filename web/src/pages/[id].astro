@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import { piezas, url, fechaLarga } from "../lib/piezas.js";
+
+export function getStaticPaths() {
+  return piezas().map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const otras = piezas().filter((x) => x.id !== p.id).slice(0, 3);
+---
+<Base titulo={p.titular} descripcion={p.bajada} imagen={p.slides[0]}>
+  <article class="wrap pieza" style={`--c:${p.sec.color}`}>
+    <div class="car">
+      {p.slides.length > 0 && (
+        <>
+          <div class="track" id="track" tabindex="0" aria-label="Carrusel de la pieza">
+            {p.slides.map((s, i) => <img src={s} alt={`Slide ${i + 1} de ${p.slides.length}`} width="1080" height="1350" loading={i ? "lazy" : "eager"} />)}
+          </div>
+          <div class="nav">
+            <button type="button" data-d="-1" aria-label="Slide anterior">←</button>
+            <span>{p.slides.length} slides</span>
+            <button type="button" data-d="1" aria-label="Slide siguiente">→</button>
+          </div>
+        </>
+      )}
+    </div>
+    <div class="txt">
+      <a class="tag" href={url(`seccion/${p.seccion}`)}>{p.sec.nombre}</a>
+      <h1>{p.titular}</h1>
+      <p class="baj">{p.bajada}</p>
+      <p class="fecha">{fechaLarga(p.fecha)}</p>
+      <div class="cuerpo" set:html={p.html} />
+      {p.fuentes.length > 0 && (
+        <section class="fuentes">
+          <h2>Fuentes</h2>
+          <ul>
+            {p.fuentes.map((f) => (
+              <li><a href={f.url} rel="noopener" target="_blank">{f.nombre}</a> <span class="lvl" title={f.nivel === "A" ? "Fuente oficial" : f.nivel === "B" ? "Medio" : "Comunidad"}>{f.nivel === "A" ? "oficial" : f.nivel === "B" ? "medio" : "comunidad"}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+
+  {otras.length > 0 && (
+    <section class="wrap mas">
+      <h2>Más en BJJ DUMP</h2>
+      <ul>
+        {otras.map((o) => <li style={`--c:${o.sec.color}`}><span class="tag">{o.sec.nombre}</span><a href={url(o.id)}>{o.titular}</a></li>)}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .pieza { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 56px; padding-top: 40px; }
+  @media (max-width: 860px) { .pieza { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 20px; } }
+  .car { position: sticky; top: 88px; align-self: start; }
+  @media (max-width: 860px) { .car { position: static; } }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 6px; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track img { flex: 0 0 100%; scroll-snap-align: start; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--mut); font-size: 14px; }
+  .nav button { width: 48px; height: 44px; border: 1px solid var(--line); background: #161514; color: var(--ink); font-size: 20px; border-radius: 4px; cursor: pointer; }
+  .nav button:hover { border-color: var(--c); }
+  h1 { font: italic 900 clamp(34px, 4.6vw, 54px)/1.04 Inter; letter-spacing: -.02em; margin: 16px 0 14px; }
+  .baj { font-size: 20px; color: #d8d3ca; margin: 0 0 10px; max-width: 60ch; }
+  .fecha { color: var(--mut); font-size: 14px; margin: 0 0 28px; }
+  .cuerpo { max-width: 66ch; }
+  .cuerpo :global(strong) { color: var(--c); }
+  .cuerpo :global(p), .cuerpo :global(ol) { margin: 0 0 16px; }
+  .fuentes { margin-top: 36px; max-width: 66ch; }
+  .fuentes h2, .mas h2 { font: 800 13px/1 Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); margin: 0 0 12px; }
+  .fuentes ul, .mas ul { list-style: none; margin: 0; padding: 0; }
+  .fuentes li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .lvl { margin-left: 6px; font: 700 11px/1 Inter; padding: 3px 6px; border: 1px solid var(--mut); border-radius: 3px; color: var(--mut); }
+  .mas { margin-top: 72px; }
+  .mas li { display: flex; gap: 14px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); font: 700 19px/1.3 Inter; }
+  .mas li a { text-decoration: none; }
+  .mas li a:hover { color: var(--c); }
+  .mas .tag { flex: none; }
+</style>
+
+<script>
+  {
+    const t = document.getElementById("track");
+    const mover = (d) => t && t.scrollBy({ left: t.clientWidth * d, behavior: "smooth" });
+    document.querySelectorAll(".nav button").forEach((b) => b.addEventListener("click", () => mover(Number(b.dataset.d))));
+    t?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") mover(1);
+      if (e.key === "ArrowLeft") mover(-1);
+    });
+  }
+</script>

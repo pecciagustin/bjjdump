@@ -26,6 +26,8 @@ GitHub Actions            →  carrusel PNG + web + Instagram
 | `plantillas/` | Plantilla HTML de carruseles (1080×1350) |
 | `scripts/` | `render_carrusel.py`: aprobadas → PNG |
 | `salida/` | PNG generados (no se versiona) |
+| `web/` | Web en Astro; lee `aprobadas/` y los carruseles |
+| `tests/` | Tests del filtro de lista negra |
 
 ## Probar en local
 
@@ -45,8 +47,9 @@ Si existe un archivo `PAUSA` en la raíz, ninguna tarea redacta ni publica.
 - [x] Prompts de Redacción y Edición
 - [x] Plantillas de carrusel + render
 - [x] Primera tanda real (17/12/2026): 5 piezas aprobadas
-- [ ] Web (Astro + GitHub Pages)
-- [ ] Workflows de GitHub Actions
+- [x] Web (Astro + GitHub Pages): https://pecciagustin.github.io/bjjdump
+- [x] Workflows de GitHub Actions (publicar web, validar piezas)
+- [x] Filtro de lista negra + tests
 - [ ] Publicación en Instagram
 - [ ] Reels (Remotion + Piper)
 - [ ] Tareas programadas activas
