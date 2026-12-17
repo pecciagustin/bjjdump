@@ -74,38 +74,38 @@
     "escenas": [
       {
         "tipo": "gancho",
-        "kicker": "Mundial no-gi 2026",
-        "texto": "*6 días*, *2 finales*",
-        "voz": "Seis días. Dos finales."
+        "kicker": "Gabi McComb · 6 días",
+        "texto": "De la *jaula* al *oro mundial*",
+        "voz": "Gabi McComb pasó de la jaula al oro mundial en seis días."
       },
       {
         "tipo": "dato",
         "numero": "6 DIC",
-        "texto": "Pelea de MMA: *armbar* en el primer round",
-        "voz": "El seis de diciembre, Gabi McComb gana una pelea de MMA por armbar en el primer round."
+        "texto": "McComb gana su pelea de *MMA* por armbar en el 1er round",
+        "voz": "El seis de diciembre ganó una pelea profesional de MMA por armbar en el primer round."
       },
       {
         "tipo": "dato",
         "numero": "12 DIC",
-        "texto": "Final del Mundial *no-gi* de cinturón negro",
-        "voz": "El doce, juega la final del Mundial no-gi de cinturón negro."
+        "texto": "Seis días después, final del *Mundial no-gi* IBJJF",
+        "voz": "Seis días después, el doce, jugó la final del Mundial no-gi de cinturón negro en Las Vegas."
       },
       {
         "tipo": "dato",
         "numero": "5-3",
-        "texto": "*Campeona del mundo* en peso ligero",
-        "voz": "Gana cinco a tres y es campeona del mundo."
+        "texto": "Vence a Lillian Marchand: *campeona del mundo*",
+        "voz": "Le ganó cinco a tres a Lillian Marchand y es campeona del mundo en peso ligero."
       },
       {
         "tipo": "pregunta",
-        "texto": "¿Cuánto tardas tú en *volver al tatami*?",
-        "voz": "¿Y tú, cuánto tardas en volver al tatami?"
+        "texto": "¿Pelea de MMA y Mundial en *la misma semana*?",
+        "voz": "Pelea de MMA y Mundial en la misma semana. ¿Quién se anima?"
       },
       {
         "tipo": "cierre"
       }
     ],
-    "eco": "6 días 2 finales"
+    "eco": "McComb"
   },
   "editor": {
     "decision": "aprobada",

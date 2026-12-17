@@ -25,6 +25,7 @@ BJJ DUMP es un medio en español sobre BJJ internacional: noticias, resultados, 
 ## Reels
 - El reel no repite el carrusel: cuenta la historia en 15–25 segundos para alguien que no sabe nada.
 - Primer segundo = gancho que frena el scroll ("*Primera* defensa del *Baby Shark*"), nunca el titular de diario.
+- Se tiene que entender sin sonido: el nombre del protagonista sale escrito en el gancho, y cada cifra lleva al lado quién y qué pasó. Nada de números sueltos ni frases sin sujeto.
 - Una idea por escena. Un dato por escena. Si hay rivales, usa `vs`. Si hay cifras, usa `dato`.
 - Termina con una pregunta que invite a comentar.
 - La voz se escucha con síntesis: frases cortas, sin siglas raras ni paréntesis.

@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -92,6 +92,16 @@ jobs:
           python scripts/render_reels.py
           mkdir -p web/public/reels
           cp -r salida/reels/. web/public/reels/ 2>/dev/null || true
+
+      - name: Guardar reels con voz en la rama reels-previa
+        if: steps.pausa.outputs.pausa == 'false'
+        continue-on-error: true
+        run: |
+          ls salida/reels/*.mp4 >/dev/null 2>&1 || exit 0
+          d=$(mktemp -d); cp salida/reels/*.mp4 "$d"/
+          cd "$d" && git init -q -b reels-previa && git add -A
+          git -c user.name="BJJ DUMP" -c user.email="bjjdump@users.noreply.github.com" commit -qm "Reels con voz"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels-previa
 
       - uses: actions/setup-node@v7
         if: steps.pausa.outputs.pausa == 'false'
