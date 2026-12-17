@@ -1,6 +1,6 @@
 # Publica en Instagram los carruseles nuevos, como máximo 2 por vez, repartidos en el día.
 # Corre después de cada despliegue de la web (las imágenes tienen que estar online) y 3 veces al día.
-# Necesita los secrets IG_TOKEN e IG_USER_ID. Sin ellos, no hace nada.
+# Necesita el secret IG_TOKEN (token de usuario del sistema de Franind). Sin él, no hace nada.
 name: Publicar en Instagram
 
 on:
@@ -41,7 +41,8 @@ jobs:
       - name: Publicar carruseles pendientes
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          # id público de @bjjdump (no es un secreto); se puede pisar con el secret IG_USER_ID
+          IG_USER_ID: ${{ secrets.IG_USER_ID || '17841478225855194' }}
           MAX_POSTS: "2"
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.prueba) && '1' || '0' }}
         run: python scripts/publicar_instagram.py
