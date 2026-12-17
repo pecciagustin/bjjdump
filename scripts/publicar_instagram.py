@@ -13,6 +13,7 @@ Variables de entorno:
   BASE_URL      por defecto https://pecciagustin.github.io/bjjdump
   MAX_POSTS     máximo de publicaciones por ejecución (por defecto 3)
   MAX_DIAS      no publica piezas con más de estos días (por defecto 2)
+  TIPO          carrusel (por defecto) o reel
   DRY_RUN=1     muestra lo que haría, sin llamar a la API
 
 Lleva la cuenta de lo publicado en registro/instagram.json.
@@ -39,6 +40,7 @@ BASE = os.environ.get("BASE_URL", "https://pecciagustin.github.io/bjjdump").rstr
 MAX_POSTS = int(os.environ.get("MAX_POSTS", "3"))
 MAX_DIAS = int(os.environ.get("MAX_DIAS", "2"))
 PRUEBA = os.environ.get("DRY_RUN") == "1"
+TIPO = os.environ.get("TIPO", "carrusel")
 
 
 def llamar(metodo: str, ruta: str, datos: dict | None = None) -> dict:
@@ -65,8 +67,8 @@ def url_publica(url: str) -> bool:
         return False
 
 
-def esperar_contenedor(id_contenedor: str) -> None:
-    for _ in range(30):
+def esperar_contenedor(id_contenedor: str, intentos: int = 30) -> None:
+    for _ in range(intentos):
         estado = llamar("GET", id_contenedor, {"fields": "status_code"}).get("status_code")
         if estado == "FINISHED":
             return
@@ -129,6 +131,22 @@ def publicar(p: dict) -> str:
     return llamar("POST", f"{USUARIO}/media_publish", {"creation_id": c})["id"]
 
 
+def publicar_reel(p: dict) -> str:
+    video = f"{BASE}/reels/{p['id']}.mp4"
+    portada = f"{BASE}/reels/{p['id']}.jpg"
+    if not url_publica(video):
+        raise RuntimeError(f"el video todavía no está online: {video}")
+    if PRUEBA:
+        print(f"  [prueba] publicaría el reel {video}")
+        return "prueba"
+    datos = {"media_type": "REELS", "video_url": video, "caption": caption_de(p), "share_to_feed": "true", "is_ai_generated": "true"}
+    if url_publica(portada):
+        datos["cover_url"] = portada
+    c = llamar("POST", f"{USUARIO}/media", datos)["id"]
+    esperar_contenedor(c, intentos=75)  # el video tarda en procesarse: hasta ~5 minutos
+    return llamar("POST", f"{USUARIO}/media_publish", {"creation_id": c})["id"]
+
+
 def main() -> int:
     if (RAIZ / "PAUSA").exists():
         print("Existe PAUSA: no se publica nada.")
@@ -158,7 +176,10 @@ def main() -> int:
     pendientes = []
     for archivo in sorted((RAIZ / "aprobadas").glob("*.json")):
         p = json.loads(archivo.read_text(encoding="utf-8"))
-        if p["id"] in registro:
+        clave = p["id"] if TIPO == "carrusel" else f"{p['id']}#reel"
+        if clave in registro:
+            continue
+        if TIPO == "reel" and not (p.get("reel") or {}).get("guion"):
             continue
         if (hoy - dt.date.fromisoformat(p["fecha"])).days > MAX_DIAS:
             print(f"- {p['id']}: más de {MAX_DIAS} días, no se publica")
@@ -171,15 +192,16 @@ def main() -> int:
 
     fallos = 0
     for p in pendientes[:MAX_POSTS]:
-        print(f"→ {p['id']}")
+        clave = p["id"] if TIPO == "carrusel" else f"{p['id']}#reel"
+        print(f"→ {clave}")
         try:
-            media = publicar(p)
+            media = publicar(p) if TIPO == "carrusel" else publicar_reel(p)
         except Exception as e:  # una pieza que falla no frena a las demás
             fallos += 1
             print(f"  ✗ {e}")
             continue
         if not PRUEBA:
-            registro[p["id"]] = {"media_id": media, "publicado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+            registro[clave] = {"media_id": media, "publicado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
             REGISTRO.write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"  ✓ publicado ({media})")
     if len(pendientes) > MAX_POSTS:

@@ -53,8 +53,8 @@ const IG = "https://instagram.com/bjjdump";
     .redes a:hover svg { fill: #ff6a60; }
     @media (max-width: 520px) { .ticker .lbl { display: none; } }
     .mast { padding: 26px 24px 8px; }
-    .logo { display: inline-block; font: italic 800 clamp(56px, 9vw, 92px)/.82 var(--cond); letter-spacing: -.02em; }
-    .logo span { color: var(--red); }
+    .logo { display: inline-block; }
+    .logo img { height: clamp(48px, 8vw, 78px); width: auto; display: block; }
     .tagline { font: 700 clamp(15px, 2vw, 21px)/1 var(--cond); letter-spacing: .12em; color: #444; margin-top: 10px; text-transform: uppercase; }
     .menu { border-bottom: 1px solid var(--line); }
     .menu .wrap { display: flex; align-items: center; gap: 24px; }
@@ -91,7 +91,7 @@ const IG = "https://instagram.com/bjjdump";
   </div>
 
   <header class="mast wrap">
-    <a class="logo" href={url("")} aria-label="BJJ DUMP, inicio">BJJ <span>DUMP</span></a>
+    <a class="logo" href={url("")}><img src={url("marca/logo-negro.png")} alt="BJJ DUMP" width="803" height="169" /></a>
     <div class="tagline">Noticias de Brazilian Jiu-Jitsu</div>
   </header>
 

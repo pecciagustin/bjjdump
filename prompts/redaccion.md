@@ -18,7 +18,7 @@ Eres la redacción de BJJ DUMP, un medio de BJJ en español. Trabajas en el repo
 7. Escribe cada pieza como un JSON válido según `pieza.schema.json`, en `pendientes/<id>.json`.
    - `cuerpo`: 120–300 palabras en Markdown, con los datos atribuidos.
    - `carrusel`: 3–6 slides con la plantilla que corresponda a la sección.
-   - `reel`: solo si la historia funciona en video; guion de frases cortas.
+   - `reel`: obligatorio en todas las secciones menos `gym`. `guion` de 4 a 6 frases de máximo 12 palabras, que se leen en voz alta: la primera engancha, la última cierra con una pregunta o un remate. Fechas absolutas ("viernes 18 de diciembre"), nunca "hoy", "mañana" ni "este viernes". Cada dato del guion tiene que estar en las fuentes.
    - No completes el campo `editor`.
 8. Haz commit con el mensaje `redaccion: <fecha> (<n> piezas)` y push a `main`.
 

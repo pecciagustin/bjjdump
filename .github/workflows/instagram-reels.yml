@@ -1,0 +1,59 @@
+# Publica en Instagram los reels nuevos (1 por vez), dos veces al día.
+# Los videos los genera "Publicar web" y quedan online en GitHub Pages.
+# Necesita el secret IG_TOKEN (token de usuario del sistema de Franind). Sin él, no hace nada.
+name: Publicar reels en Instagram
+
+on:
+  schedule:
+    # hora UTC; en Madrid +1: ~11:35 y ~20:05
+    - cron: "35 10 * * *"
+    - cron: "5 19 * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Modo prueba (no publica, solo muestra qué haría)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Publicar reels pendientes
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          # id público de @bjjdump (no es un secreto); se puede pisar con el secret IG_USER_ID
+          IG_USER_ID: ${{ secrets.IG_USER_ID || '17841478225855194' }}
+          TIPO: reel
+          MAX_POSTS: "1"
+          MAX_DIAS: "1"
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.prueba) && '1' || '0' }}
+        run: python scripts/publicar_instagram.py
+
+      - name: Guardar el registro de lo publicado
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain registro/instagram.json)" ]; then
+            git config user.name "BJJ DUMP"
+            git config user.email "bjjdump@users.noreply.github.com"
+            git add registro/instagram.json
+            git commit -m "instagram: registro de reels"
+            git pull --rebase origin main
+            git push
+          fi

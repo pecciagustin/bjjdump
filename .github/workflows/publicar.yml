@@ -65,6 +65,17 @@ jobs:
         if: steps.pausa.outputs.pausa == 'false'
         run: python -m unittest discover tests
 
+      - name: Voz y video para los reels
+        if: steps.pausa.outputs.pausa == 'false'
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y ffmpeg
+          pip install piper-tts
+          mkdir -p modelos
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium
+          curl -fsSL -o modelos/es_ES-davefx-medium.onnx "$base/es_ES-davefx-medium.onnx"
+          curl -fsSL -o modelos/es_ES-davefx-medium.onnx.json "$base/es_ES-davefx-medium.onnx.json"
+
       - name: Renderizar carruseles y portadas
         if: steps.pausa.outputs.pausa == 'false'
         run: |
@@ -73,6 +84,14 @@ jobs:
           cp -r salida/carruseles/. web/public/carruseles/
           cp -r salida/portadas/. web/public/portadas/
           cp -r salida/ig/. web/public/ig/
+
+      - name: Renderizar reels
+        if: steps.pausa.outputs.pausa == 'false'
+        continue-on-error: true  # si falla la voz, la web se publica igual (sin reels)
+        run: |
+          python scripts/render_reels.py
+          mkdir -p web/public/reels
+          cp -r salida/reels/. web/public/reels/ 2>/dev/null || true
 
       - uses: actions/setup-node@v7
         if: steps.pausa.outputs.pausa == 'false'

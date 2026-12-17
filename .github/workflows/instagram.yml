@@ -1,13 +1,9 @@
 # Publica en Instagram los carruseles nuevos, como máximo 2 por vez, repartidos en el día.
-# Corre después de cada despliegue de la web (las imágenes tienen que estar online) y 3 veces al día.
+# Corre 3 veces al día; la Edición aprueba a las 9:10 y la web se despliega antes del primer horario.
 # Necesita el secret IG_TOKEN (token de usuario del sistema de Franind). Sin él, no hace nada.
 name: Publicar en Instagram
 
 on:
-  workflow_run:
-    workflows: ["Publicar web"]
-    types: [completed]
-    branches: [main]
   schedule:
     # repartido en el día (hora UTC; en Madrid +1): ~10:00, ~14:00 y ~19:00
     - cron: "5 9,13,18 * * *"
@@ -27,7 +23,7 @@ concurrency:
 
 jobs:
   publicar:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -55,5 +51,6 @@ jobs:
             git config user.email "bjjdump@users.noreply.github.com"
             git add registro/instagram.json
             git commit -m "instagram: registro de publicaciones"
+            git pull --rebase origin main
             git push
           fi

@@ -22,6 +22,11 @@ BJJ DUMP es un medio en español sobre BJJ internacional: noticias, resultados, 
 - Siempre "Fuente: ..." al final cuando es noticia.
 - 3 a 6 hashtags: #bjj #jiujitsu #grappling + 1-3 específicos.
 
+## Guion de reel
+- 4 a 6 frases de máximo 12 palabras. Se escuchan con voz sintética: frases simples, sin siglas raras ni paréntesis.
+- Escribe los números como se dicen cuando ayude ("tres a cero" en vez de "3-0" solo si suena mejor).
+- Primera frase = gancho. Última = pregunta o remate.
+
 ## Mezcla editorial
 - 60% noticias y resultados (Results, News, Beef Watch).
 - 40% humor y cultura (Sick Subs, Ref Fails, Gym Culture, Mat Talk).

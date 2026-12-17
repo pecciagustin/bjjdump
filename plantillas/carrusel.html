@@ -28,8 +28,7 @@
     opacity: .14; transform: rotate(0deg); border-radius: 50%;
   }
   .top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
-  .logo { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 40px; letter-spacing: -1px; }
-  .logo span { color: var(--accent); }
+  .logo { height: 42px; width: auto; display: block; }
   .tag {
     font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: 3px; text-transform: uppercase;
     color: var(--bg); background: var(--accent); padding: 10px 20px 9px; border-radius: 4px;
@@ -109,7 +108,7 @@
   function marco(pieza, i, total, interior, clase) {
     const sec = SECCIONES[pieza.seccion];
     return `<section class="slide ${clase}" style="--accent:${sec.color}">
-      <div class="top"><div class="logo">BJJ <span>DUMP</span></div><div class="tag">${sec.nombre}</div></div>
+      <div class="top"><img class="logo" src="marca/logo-blanco.png" alt="BJJ DUMP"><div class="tag">${sec.nombre}</div></div>
       <div class="body">${interior}</div>
       <div class="bottom"><div>@bjjdump</div><div class="count">${String(i+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}</div></div>
     </section>`;
