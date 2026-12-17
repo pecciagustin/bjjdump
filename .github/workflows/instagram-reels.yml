@@ -4,10 +4,10 @@
 name: Publicar reels en Instagram
 
 on:
-  schedule:
-    # hora UTC; en Madrid +1: ~11:35 y ~20:05
-    - cron: "35 10 * * *"
-    - cron: "5 19 * * *"
+  # Horarios desactivados mientras se rehace el diseño de los reels.
+  # schedule:
+  #   - cron: "35 10 * * *"
+  #   - cron: "5 19 * * *"
   workflow_dispatch:
     inputs:
       prueba:
