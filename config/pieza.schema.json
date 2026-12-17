@@ -129,7 +129,7 @@
         "object",
         "null"
       ],
-      "description": "Opcional. {tipo: titular|explicador|resumen, guion: [frases de máx. 12 palabras]}"
+      "description": "Opcional en gym, obligatorio en el resto. {eco: '2-4 palabras de fondo', escenas: [{tipo: gancho|vs|dato|podio|frase|pregunta|cierre, ...campos, voz}]}. reel.guion (lista de frases) queda como formato antiguo."
     },
     "editor": {
       "type": "object",

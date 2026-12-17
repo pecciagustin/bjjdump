@@ -70,7 +70,7 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get install -y ffmpeg
-          pip install piper-tts
+          pip install piper-tts numpy
           mkdir -p modelos
           base=https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium
           curl -fsSL -o modelos/es_ES-davefx-medium.onnx "$base/es_ES-davefx-medium.onnx"

@@ -70,7 +70,42 @@
       "Sábado 12: final del Mundial no-gi.",
       "Gana 5 a 3 y es campeona del mundo.",
       "Gabi McComb. Seis días, dos finales."
-    ]
+    ],
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "Mundial no-gi 2026",
+        "texto": "*6 días*, *2 finales*",
+        "voz": "Seis días. Dos finales."
+      },
+      {
+        "tipo": "dato",
+        "numero": "6 DIC",
+        "texto": "Pelea de MMA: *armbar* en el primer round",
+        "voz": "El seis de diciembre, Gabi McComb gana una pelea de MMA por armbar en el primer round."
+      },
+      {
+        "tipo": "dato",
+        "numero": "12 DIC",
+        "texto": "Final del Mundial *no-gi* de cinturón negro",
+        "voz": "El doce, juega la final del Mundial no-gi de cinturón negro."
+      },
+      {
+        "tipo": "dato",
+        "numero": "5-3",
+        "texto": "*Campeona del mundo* en peso ligero",
+        "voz": "Gana cinco a tres y es campeona del mundo."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Cuánto tardas tú en *volver al tatami*?",
+        "voz": "¿Y tú, cuánto tardas en volver al tatami?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ],
+    "eco": "6 días 2 finales"
   },
   "editor": {
     "decision": "aprobada",

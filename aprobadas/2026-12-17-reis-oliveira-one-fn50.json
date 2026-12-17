@@ -79,7 +79,43 @@
       "Enfrente: Bebeto Oliveira.",
       "Reis llega 3-0 en ONE.",
       "¿Retiene el Baby Shark?"
-    ]
+    ],
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "Viernes 18 dic · ONE Fight Night 50",
+        "texto": "*Primera* defensa del *Baby Shark*",
+        "voz": "El Baby Shark defiende su cinturón por primera vez."
+      },
+      {
+        "tipo": "vs",
+        "a": "Diogo Reis",
+        "a_sub": "Campeón mosca de ONE",
+        "b": "Bebeto Oliveira",
+        "b_sub": "Retador",
+        "voz": "Diogo Reis contra Bebeto Oliveira."
+      },
+      {
+        "tipo": "dato",
+        "numero": "3-0",
+        "texto": "Récord de Reis en ONE",
+        "voz": "Reis llega invicto en ONE: tres victorias, cero derrotas."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Título mundial mosca de *submission grappling* en juego",
+        "voz": "Está en juego el título mundial mosca de submission grappling."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Retiene o hay *campeón nuevo*?",
+        "voz": "¿Retiene, o hay campeón nuevo?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ],
+    "eco": "Reis vs Oliveira"
   },
   "editor": {
     "decision": "aprobada",
