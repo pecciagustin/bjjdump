@@ -144,6 +144,15 @@ def main() -> int:
             print(f"✗ {e}")
             return 1
 
+    if TOKEN:
+        # comprobación del token y de la cuenta (también en modo prueba)
+        try:
+            cuenta = llamar("GET", USUARIO, {"fields": "username"})
+            print(f"Token válido. Cuenta: @{cuenta.get('username')}")
+        except RuntimeError as e:
+            print(f"✗ El token no funciona con la cuenta {USUARIO}: {e}")
+            return 1
+
     registro = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else {}
     hoy = dt.date.today()
     pendientes = []
