@@ -6,7 +6,9 @@ GitHub Pages las sirve en <BASE_URL>/ig/<id>/NN.jpg.
 
 Variables de entorno:
   IG_TOKEN      token de usuario del sistema con instagram_basic e instagram_content_publish (GitHub Secret)
-  IG_USER_ID    id de la cuenta de Instagram de empresa (GitHub Secret)
+  IG_USER_ID    id de la cuenta de Instagram (opcional: si falta, se busca solo con IG_USERNAME)
+  IG_USERNAME   por defecto bjjdump
+  BUSINESS_ID   portfolio comercial dueño de la cuenta (por defecto 622224042113376, Franind)
   IG_API        por defecto https://graph.facebook.com/v26.0
   BASE_URL      por defecto https://pecciagustin.github.io/bjjdump
   MAX_POSTS     máximo de publicaciones por ejecución (por defecto 3)
@@ -31,6 +33,8 @@ API = os.environ.get("IG_API", "https://graph.facebook.com/v26.0").rstrip("/")
 
 TOKEN = os.environ.get("IG_TOKEN", "")
 USUARIO = os.environ.get("IG_USER_ID", "")
+NOMBRE_IG = os.environ.get("IG_USERNAME", "bjjdump").lstrip("@").lower()
+NEGOCIO = os.environ.get("BUSINESS_ID", "622224042113376")
 BASE = os.environ.get("BASE_URL", "https://pecciagustin.github.io/bjjdump").rstrip("/")
 MAX_POSTS = int(os.environ.get("MAX_POSTS", "3"))
 MAX_DIAS = int(os.environ.get("MAX_DIAS", "2"))
@@ -72,6 +76,30 @@ def esperar_contenedor(id_contenedor: str) -> None:
     raise RuntimeError(f"El contenedor {id_contenedor} no terminó a tiempo")
 
 
+def buscar_id_cuenta() -> str:
+    """Encuentra el id de la cuenta de Instagram por su nombre de usuario, probando varias rutas de la API."""
+    rutas = [
+        (f"{NEGOCIO}/instagram_accounts", {"fields": "id,username"}),
+        (f"{NEGOCIO}/owned_instagram_accounts", {"fields": "id,username"}),
+        ("me/accounts", {"fields": "instagram_business_account{id,username}"}),
+    ]
+    vistos = []
+    for ruta, campos in rutas:
+        try:
+            datos = llamar("GET", ruta, campos).get("data", [])
+        except RuntimeError as e:
+            print(f"  (sin acceso a {ruta}: {str(e)[:120]})")
+            continue
+        for d in datos:
+            cuenta = d.get("instagram_business_account", d)
+            if cuenta.get("username"):
+                vistos.append(cuenta["username"])
+            if cuenta.get("username", "").lower() == NOMBRE_IG:
+                print(f"  cuenta @{NOMBRE_IG} encontrada: id {cuenta['id']}")
+                return cuenta["id"]
+    raise RuntimeError(f"no encontré @{NOMBRE_IG} (cuentas visibles: {vistos or 'ninguna'}). Carga IG_USER_ID a mano.")
+
+
 def caption_de(p: dict) -> str:
     return f"{p['caption'].strip()}\n\n{' '.join(p['hashtags'])}"[:2200]
 
@@ -105,9 +133,16 @@ def main() -> int:
     if (RAIZ / "PAUSA").exists():
         print("Existe PAUSA: no se publica nada.")
         return 0
-    if not PRUEBA and not (TOKEN and USUARIO):
-        print("Instagram no está configurado (faltan IG_TOKEN o IG_USER_ID). No se publica nada.")
+    global USUARIO
+    if not PRUEBA and not TOKEN:
+        print("Instagram no está configurado (falta IG_TOKEN). No se publica nada.")
         return 0
+    if TOKEN and not USUARIO:
+        try:
+            USUARIO = buscar_id_cuenta()
+        except RuntimeError as e:
+            print(f"✗ {e}")
+            return 1
 
     registro = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else {}
     hoy = dt.date.today()
