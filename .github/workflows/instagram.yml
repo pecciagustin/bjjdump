@@ -1,0 +1,58 @@
+# Publica en Instagram los carruseles nuevos, como máximo 2 por vez, repartidos en el día.
+# Corre después de cada despliegue de la web (las imágenes tienen que estar online) y 3 veces al día.
+# Necesita los secrets IG_TOKEN e IG_USER_ID. Sin ellos, no hace nada.
+name: Publicar en Instagram
+
+on:
+  workflow_run:
+    workflows: ["Publicar web"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    # repartido en el día (hora UTC; en Madrid +1): ~10:00, ~14:00 y ~19:00
+    - cron: "5 9,13,18 * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Modo prueba (no publica, solo muestra qué haría)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Publicar carruseles pendientes
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MAX_POSTS: "2"
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.prueba) && '1' || '0' }}
+        run: python scripts/publicar_instagram.py
+
+      - name: Guardar el registro de lo publicado
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain registro/instagram.json)" ]; then
+            git config user.name "BJJ DUMP"
+            git config user.email "bjjdump@users.noreply.github.com"
+            git add registro/instagram.json
+            git commit -m "instagram: registro de publicaciones"
+            git push
+          fi

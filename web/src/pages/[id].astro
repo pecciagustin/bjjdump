@@ -19,20 +19,6 @@ const nivel = { A: "oficial", B: "medio", C: "comunidad" };
       {p.portada && <img class="cover" src={p.portada} alt="" width="1200" height="750" />}
       <div class="cuerpo" set:html={p.html} />
 
-      {p.slides.length > 0 && (
-        <section class="car">
-          <h2 class="h-sec">El carrusel</h2>
-          <div class="track" id="track" tabindex="0" aria-label="Slides del carrusel; usa las flechas para moverte">
-            {p.slides.map((s, i) => <img src={s} alt={`Slide ${i + 1} de ${p.slides.length}`} width="1080" height="1350" loading="lazy" />)}
-          </div>
-          <div class="nav">
-            <button type="button" data-d="-1" aria-label="Slide anterior">←</button>
-            <span>{p.slides.length} slides · también en Instagram</span>
-            <button type="button" data-d="1" aria-label="Slide siguiente">→</button>
-          </div>
-        </section>
-      )}
-
       {p.fuentes.length > 0 && (
         <section class="fuentes">
           <h2 class="h-sec">Fuentes</h2>
@@ -69,12 +55,7 @@ const nivel = { A: "oficial", B: "medio", C: "comunidad" };
   .cuerpo { font-size: 18px; line-height: 1.7; }
   .cuerpo :global(p), .cuerpo :global(ol) { margin: 0 0 18px; }
   .cuerpo :global(strong) { font-weight: 700; }
-  .car, .fuentes { margin-top: 44px; }
-  .track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 6px; }
-  .track img { flex: 0 0 min(320px, 78%); scroll-snap-align: start; }
-  .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--mut); font-size: 13px; }
-  .nav button { width: 48px; height: 44px; border: 1px solid var(--line); background: #fff; font-size: 20px; cursor: pointer; }
-  .nav button:hover { border-color: var(--red); color: var(--red); }
+  .fuentes { margin-top: 44px; }
   .fuentes ul { list-style: none; margin: 0; padding: 0; }
   .fuentes li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .fuentes a { text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 3px; }
@@ -89,16 +70,3 @@ const nivel = { A: "oficial", B: "medio", C: "comunidad" };
   .rank .t:hover { color: var(--red); }
   time { font-size: 12px; color: var(--mut); }
 </style>
-
-<script>
-  {
-    const t = document.getElementById("track");
-    const paso = () => (t.firstElementChild ? t.firstElementChild.getBoundingClientRect().width + 12 : t.clientWidth);
-    const mover = (d) => t && t.scrollBy({ left: paso() * d, behavior: "smooth" });
-    document.querySelectorAll(".nav button").forEach((b) => b.addEventListener("click", () => mover(Number(b.dataset.d))));
-    t?.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") mover(1);
-      if (e.key === "ArrowLeft") mover(-1);
-    });
-  }
-</script>

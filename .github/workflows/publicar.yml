@@ -69,9 +69,10 @@ jobs:
         if: steps.pausa.outputs.pausa == 'false'
         run: |
           python scripts/render_carrusel.py
-          mkdir -p web/public/carruseles web/public/portadas
+          mkdir -p web/public/carruseles web/public/portadas web/public/ig
           cp -r salida/carruseles/. web/public/carruseles/
           cp -r salida/portadas/. web/public/portadas/
+          cp -r salida/ig/. web/public/ig/
 
       - uses: actions/setup-node@v7
         if: steps.pausa.outputs.pausa == 'false'

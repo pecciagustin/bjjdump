@@ -10,7 +10,7 @@ Medio de BJJ internacional en español, 100% automatizado y con costo 0 €.
 ```
 Redacción (Claude, 8:40)  →  pendientes/
 Edición   (Claude, 9:10)  →  aprobadas/  o  descartadas/   + registro/
-GitHub Actions            →  carrusel PNG + web + Instagram
+GitHub Actions            →  web (sin carrusel) + Instagram (carrusel, máx. 2 por vez, 3 veces al día)
 ```
 
 ## Estructura
@@ -50,6 +50,6 @@ Si existe un archivo `PAUSA` en la raíz, ninguna tarea redacta ni publica.
 - [x] Web (Astro + GitHub Pages): https://pecciagustin.github.io/bjjdump
 - [x] Workflows de GitHub Actions (publicar web, validar piezas)
 - [x] Filtro de lista negra + tests
-- [ ] Publicación en Instagram
+- [x] Publicación en Instagram (workflow listo; se activa con los secrets IG_TOKEN e IG_USER_ID)
 - [ ] Reels (Remotion + Piper)
-- [ ] Tareas programadas activas
+- [x] Tareas programadas: Redacción 8:40 y Edición 9:10 (Madrid)

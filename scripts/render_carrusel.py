@@ -4,7 +4,7 @@ Uso:
     python scripts/render_carrusel.py                # todas las piezas de aprobadas/
     python scripts/render_carrusel.py <id> [<id>...] # solo esas piezas
 
-Salida: salida/carruseles/<id>/01.png, 02.png, ... y salida/portadas/<id>.jpg
+Salida: salida/carruseles/<id>/NN.png, salida/ig/<id>/NN.jpg y salida/portadas/<id>.jpg
 Requiere: pip install playwright && playwright install chromium
 """
 import json
@@ -19,6 +19,7 @@ PLANTILLA_PORTADA = RAIZ / "plantillas" / "portada.html"
 APROBADAS = RAIZ / "aprobadas"
 SALIDA = RAIZ / "salida" / "carruseles"
 SALIDA_PORTADAS = RAIZ / "salida" / "portadas"
+SALIDA_IG = RAIZ / "salida" / "ig"  # JPG para la API de Instagram (no acepta PNG)
 
 
 def piezas(ids):
@@ -44,9 +45,14 @@ def main():
             destino.mkdir(parents=True, exist_ok=True)
             for viejo in destino.glob("*.png"):
                 viejo.unlink()
+            destino_ig = SALIDA_IG / pieza["id"]
+            destino_ig.mkdir(parents=True, exist_ok=True)
+            for viejo in destino_ig.glob("*.jpg"):
+                viejo.unlink()
             slides = pagina.locator("section.slide")
             for i in range(slides.count()):
                 slides.nth(i).screenshot(path=str(destino / f"{i + 1:02d}.png"))
+                slides.nth(i).screenshot(path=str(destino_ig / f"{i + 1:02d}.jpg"), type="jpeg", quality=92)
             print(f"{pieza['id']}: {slides.count()} slides")
 
         # portada web: la primera slide como tarjeta sobre fondo de marca

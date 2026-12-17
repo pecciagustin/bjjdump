@@ -27,6 +27,8 @@ Estas reglas las aplica la tarea de Edición. Si una pieza no cumple alguna, va 
 4. No inventar: si un dato no está en las fuentes, no va en la pieza.
 5. Nada que ya esté en `registro/` (no repetir historias).
 6. Las fechas y los nombres se escriben como en la fuente oficial.
+7. Fechas absolutas, nunca relativas: "el viernes 18 de diciembre", no "este viernes" ni "mañana". La pieza puede publicarse en Instagram horas después.
+8. Nada de eventos ya pasados contados como futuros: si la pieza anuncia algo que ya ocurrió, se descarta.
 
 ## 4. Checklist del editor
 Para cada pieza, responder sí o no:
@@ -36,4 +38,5 @@ Para cada pieza, responder sí o no:
 - [ ] ¿Respeta la voz (`voz.md`) y el largo del titular?
 - [ ] ¿No es una historia ya publicada?
 - [ ] ¿No usa imágenes o video ajenos?
+- [ ] ¿Todas las fechas son absolutas y siguen siendo ciertas hoy?
 Un solo "no" = descartada, con el motivo.
