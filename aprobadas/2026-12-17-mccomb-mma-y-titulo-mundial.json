@@ -1,0 +1,87 @@
+{
+  "id": "2026-12-17-mccomb-mma-y-titulo-mundial",
+  "fecha": "2026-12-17",
+  "seccion": "mattalk",
+  "titular": "Gabi McComb: armbar en MMA y título mundial no-gi en 6 días",
+  "bajada": "El 6 de diciembre ganó una pelea profesional de MMA por armbar en el primer round. El 12 fue campeona del mundo de cinturón negro.",
+  "cuerpo": "La semana de **Gabi McComb** merece un capítulo aparte.\n\nEl **6 de diciembre** ganó una pelea profesional de MMA por **armbar en el primer round**. Seis días después, el **12 de diciembre**, se coronó campeona del mundo de cinturón negro en peso ligero (136 lb) en el Mundial no-gi de la IBJJF, en Las Vegas.\n\nEn la final ganó **5-3 por puntos** a Lillian Marchand. McComb compite por **Las Vegas Diamond Grappling Academy**.\n\nMientras la mayoría necesita una semana para recuperarse de un campeonato, ella metió una pelea de MMA y un título mundial en el mismo calendario.",
+  "caption": "Domingo: armbar en MMA 🥊\nSábado siguiente: campeona del mundo no-gi 🥇\n\nGabi McComb ganó por sumisión en el primer round el 6 de diciembre y seis días después se llevó el oro de cinturón negro en peso ligero en Las Vegas (5-3 en la final ante Lillian Marchand).\n\n¿Cuánto tardas tú en volver a entrenar después de un torneo?\n\nFuente: IBJJF / FloGrappling / MyMMANews",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#nogi",
+    "#mma",
+    "#ibjjf"
+  ],
+  "fuentes": [
+    {
+      "nombre": "IBJJF — Resultados World No-Gi 2026 (Female Adult Black Light)",
+      "url": "https://ibjjf.com/events/3033/results",
+      "nivel": "A"
+    },
+    {
+      "nombre": "FloGrappling — Every Black Belt Champion",
+      "url": "https://www.flograppling.com/articles/16609215-2026-ibjjf-no-gi-worlds-results-black-belt-champions",
+      "nivel": "B"
+    },
+    {
+      "nombre": "MyMMANews — Gabi McComb wins a jiu-jitsu world title six days after a fight",
+      "url": "https://mymmanews.com/gabi-mccomb-6-0-finisher-wins-a-jiu-jitsu-world-title-six-days-after-a-fight/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Combat Edge — Gabrielle McComb (pelea del 6 dic 2026)",
+      "url": "https://combat-edge.com/fighter/gabrielle-mccomb-3136/",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "titular",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "MAT TALK",
+        "titulo": "6 días, 2 finales",
+        "subtitulo": "La semana de Gabi McComb"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "6 de diciembre",
+        "texto": "Gana una pelea profesional de MMA por armbar en el primer round."
+      },
+      {
+        "tipo": "texto",
+        "titulo": "12 de diciembre",
+        "texto": "Campeona del mundo no-gi de cinturón negro en peso ligero. Final: 5-3 a Lillian Marchand."
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Cuánto tardas tú en volver al tatami después de un torneo?",
+        "fuente": "Fuente: IBJJF / FloGrappling / MyMMANews"
+      }
+    ]
+  },
+  "reel": {
+    "tipo": "titular",
+    "guion": [
+      "Domingo 6 de diciembre: pelea de MMA.",
+      "Armbar en el primer round.",
+      "Sábado 12: final del Mundial no-gi.",
+      "Gana 5 a 3 y es campeona del mundo.",
+      "Gabi McComb. Seis días, dos finales."
+    ]
+  },
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Aprobada con una corrección: se quita el nombre de la rival de MMA (solo figuraba en Combat Edge). La pelea del 6 de diciembre por armbar en el primer round se confirma con MyMMANews + Combat Edge; el título y el 5-3, con IBJJF + Flo + Porradanutra.",
+    "checklist": {
+      "datos_en_fuentes": true,
+      "regla_fuentes": true,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
+  }
+}

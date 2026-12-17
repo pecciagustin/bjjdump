@@ -1,0 +1,96 @@
+{
+  "id": "2026-12-17-reis-oliveira-one-fn50",
+  "fecha": "2026-12-17",
+  "seccion": "news",
+  "titular": "Diogo Reis defiende por primera vez su título de ONE este viernes",
+  "bajada": "El campeón mosca de submission grappling de ONE se enfrenta a Bebeto Oliveira en ONE Fight Night 50.",
+  "cuerpo": "**Diogo \"Baby Shark\" Reis** pone en juego por primera vez el título mundial de peso mosca de submission grappling de ONE Championship. Será este **viernes 18 de diciembre** en **ONE Fight Night 50**; su rival es **Bebeto Oliveira**.\n\nReis, de 24 años y del equipo Melqui Galvão, ganó el título vacante en diciembre de 2025, en ONE Fight Night 38, por decisión unánime ante Daiki Yonekura. En ONE tiene 3 victorias y ninguna derrota: una sumisión (Shoya Ishiguro) y dos decisiones (Yonekura y Yuki Takahashi).\n\nOliveira vive en Fayetteville, Arkansas, donde es instructor en Fayetteville Brazilian Jiu-Jitsu.",
+  "caption": "El \"Baby Shark\" pone el cinturón en juego 🦈\n\nDiogo Reis defiende por primera vez el título mosca de submission grappling de ONE ante Bebeto Oliveira. Viernes 18 de diciembre, ONE Fight Night 50.\n\nReis está 3-0 en ONE. ¿Retiene o hay campeón nuevo?\n\nFuente: ONE Championship",
+  "hashtags": [
+    "#bjj",
+    "#grappling",
+    "#onechampionship",
+    "#submissiongrappling"
+  ],
+  "fuentes": [
+    {
+      "nombre": "ONE Championship — Perfil de Diogo Reis",
+      "url": "https://www.onefc.com/athletes/diogo-reis/",
+      "nivel": "A"
+    },
+    {
+      "nombre": "ONE Championship — Perfil de Bebeto Oliveira",
+      "url": "https://www.onefc.com/athletes/bebeto-oliveira/",
+      "nivel": "A"
+    },
+    {
+      "nombre": "ONE Championship — Reis vs. Yonekura, ONE Fight Night 38",
+      "url": "https://www.onefc.com/videos/diogo-reis-claims-the-one-flyweight-submission-grappling-world-title/",
+      "nivel": "A"
+    },
+    {
+      "nombre": "Cageside Press — Cartelera de ONE Fight Night 50",
+      "url": "https://cagesidepress.com/2026/11/13/pedro-dantas-welcome-aldan-umarov-to-one-championship-on-dec-18/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Elite Sports — Preview Reis vs. Oliveira",
+      "url": "https://www.elitesports.com/blogs/news/tagged/bjj-news",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "titular",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "ESTE VIERNES · ONE FIGHT NIGHT 50",
+        "titulo": "Reis vs. Oliveira",
+        "subtitulo": "Título mosca de submission grappling"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "El campeón",
+        "texto": "Diogo \"Baby Shark\" Reis · 24 años · Melqui Galvão · 3-0 en ONE"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "El retador",
+        "texto": "Bebeto Oliveira · instructor en Fayetteville BJJ, Arkansas"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Cuándo",
+        "texto": "Viernes 18 de diciembre · ONE Fight Night 50"
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Retiene el Baby Shark o hay campeón nuevo?",
+        "fuente": "Fuente: ONE Championship"
+      }
+    ]
+  },
+  "reel": {
+    "tipo": "titular",
+    "guion": [
+      "Este viernes, ONE Fight Night 50.",
+      "Diogo Reis defiende el título por primera vez.",
+      "Enfrente: Bebeto Oliveira.",
+      "Viernes 18 de diciembre.",
+      "¿Retiene el Baby Shark?"
+    ]
+  },
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Aprobada con correcciones: se quitan la sede (Lumpinee Stadium) y la transmisión por Prime Video, que solo aparecían en Cageside Press. Título, primera defensa, récord 3-0, edad y equipo: perfil oficial de ONE (A). Fecha del 18 de diciembre: Cageside Press + Elite Sports.",
+    "checklist": {
+      "datos_en_fuentes": true,
+      "regla_fuentes": true,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
+  }
+}

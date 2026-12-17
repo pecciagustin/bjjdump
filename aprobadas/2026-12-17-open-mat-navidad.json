@@ -1,0 +1,57 @@
+{
+  "id": "2026-12-17-open-mat-navidad",
+  "fecha": "2026-12-17",
+  "seccion": "gym",
+  "titular": "Los 5 personajes que vas a encontrar en el open mat de Navidad",
+  "bajada": "Diciembre llena el tatami de gente que no ves desde agosto. Guía rápida para sobrevivir.",
+  "cuerpo": "Llega diciembre, la academia abre un open mat entre fiestas y aparece todo el elenco. Estos son los que nunca fallan:\n\n1. **El que vuelve después de tres meses** y te avisa \"voy suave, eh\". No va suave.\n2. **El que vio el Mundial no-gi por stream** y ahora quiere probar el Z-lock en cada rolada.\n3. **El que trae turrón al vestuario.** Héroe sin capa.\n4. **El que rola con la camiseta del amigo invisible.** Nadie sabe de quién es.\n5. **El que dice que hoy solo viene a mirar.** Termina haciendo cinco rondas.\n\n¿Cuál eres tú?",
+  "caption": "Open mat de Navidad: el elenco completo 🎄🥋\n\nEl que vuelve y \"va suave\". El que vio el Mundial por stream y ahora todo es Z-lock. El héroe del turrón.\n\nEtiqueta a tu compañero que es el número 2 👇",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#bjjmemes",
+    "#openmat"
+  ],
+  "fuentes": [],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "ranking",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GYM CULTURE",
+        "titulo": "Open mat de Navidad",
+        "subtitulo": "Los 5 personajes que nunca fallan"
+      },
+      {
+        "tipo": "lista",
+        "titulo": "El elenco",
+        "items": [
+          "El que vuelve y \"va suave\"",
+          "El que ahora todo es Z-lock",
+          "El héroe del turrón",
+          "El de la camiseta del amigo invisible",
+          "El que \"solo viene a mirar\""
+        ]
+      },
+      {
+        "tipo": "cierre",
+        "texto": "Etiqueta a tu compañero que es el número 2",
+        "fuente": ""
+      }
+    ]
+  },
+  "reel": null,
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Pieza de humor sin personas ni datos reales: no necesita fuentes. Humor sobre situaciones, no sobre personas.",
+    "checklist": {
+      "datos_en_fuentes": "n/a",
+      "regla_fuentes": "n/a",
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
+  }
+}

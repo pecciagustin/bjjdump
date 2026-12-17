@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pieza de BJJ DUMP",
+  "type": "object",
+  "required": [
+    "id",
+    "fecha",
+    "seccion",
+    "titular",
+    "bajada",
+    "cuerpo",
+    "caption",
+    "hashtags",
+    "fuentes",
+    "sensible",
+    "carrusel"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "AAAA-MM-DD-slug-corto"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date"
+    },
+    "seccion": {
+      "enum": [
+        "results",
+        "news",
+        "beef",
+        "subs",
+        "ref",
+        "gym",
+        "mattalk"
+      ]
+    },
+    "titular": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "bajada": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "cuerpo": {
+      "type": "string",
+      "description": "Nota web en Markdown, 120-300 palabras"
+    },
+    "caption": {
+      "type": "string",
+      "description": "Caption de Instagram sin hashtags"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 3,
+      "maxItems": 6
+    },
+    "fuentes": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "nombre",
+          "url",
+          "nivel"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "nivel": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        }
+      },
+      "description": "Obligatorio con al menos 1 fuente salvo piezas de humor sin datos ni personas reales"
+    },
+    "sensible": {
+      "enum": [
+        "no",
+        "lesion",
+        "dopaje",
+        "judicial",
+        "muerte",
+        "menores",
+        "polemica"
+      ]
+    },
+    "carrusel": {
+      "type": "object",
+      "required": [
+        "plantilla",
+        "slides"
+      ],
+      "properties": {
+        "plantilla": {
+          "enum": [
+            "titular",
+            "podio",
+            "ranking",
+            "quien-dijo",
+            "regla",
+            "meme",
+            "perfil"
+          ]
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "description": "Cada slide: {tipo: portada|texto|podio|cita|cierre, ...campos}"
+        }
+      }
+    },
+    "reel": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Opcional. {tipo: titular|explicador|resumen, guion: [frases de máx. 12 palabras]}"
+    },
+    "editor": {
+      "type": "object",
+      "description": "Lo completa la tarea de Edición",
+      "properties": {
+        "decision": {
+          "enum": [
+            "aprobada",
+            "descartada"
+          ]
+        },
+        "motivo": {
+          "type": "string"
+        },
+        "checklist": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

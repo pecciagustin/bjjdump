@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BJJ DUMP — carrusel</title>
+<style>
+  /* Fuente: Inter / Inter Display (en GitHub Actions: apt install fonts-inter) */
+  :root {
+    --bg: #0d0d0d;
+    --ink: #f4f1ea;
+    --muted: #9a958c;
+    --line: #2a2826;
+    --accent: #d7ff3a;           /* se reemplaza por el color de la sección */
+    --display: "Inter Display", "Inter", sans-serif;
+    --text: "Inter", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background: var(--bg); color: var(--ink); font-family: var(--text);
+    padding: 88px 88px 0 88px;
+  }
+  /* textura sutil de rayas diagonales en la esquina */
+  .slide::before {
+    content: ""; position: absolute; right: -180px; top: -180px; width: 560px; height: 560px;
+    background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 22px);
+    opacity: .14; transform: rotate(0deg); border-radius: 50%;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+  .logo { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 40px; letter-spacing: -1px; }
+  .logo span { color: var(--accent); }
+  .tag {
+    font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--bg); background: var(--accent); padding: 10px 20px 9px; border-radius: 4px;
+  }
+  .bottom {
+    position: absolute; left: 88px; right: 88px; bottom: 64px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 24px; color: var(--muted); z-index: 2;
+  }
+  .count { font-family: var(--display); font-weight: 700; letter-spacing: 2px; }
+  .body { position: relative; z-index: 2; }
+
+  /* portada */
+  .portada .body { position: absolute; left: 88px; right: 88px; bottom: 190px; }
+  .kicker { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 28px; }
+  .portada h1 { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 128px; line-height: 1.02; letter-spacing: -3px; word-spacing: .14em; text-transform: uppercase; }
+  .bar { width: 160px; height: 14px; background: var(--accent); margin: 44px 0 30px; }
+  .sub { font-size: 38px; color: var(--ink); opacity: .82; line-height: 1.25; }
+
+  /* texto */
+  .texto .body, .podio .body, .lista .body { position: absolute; left: 88px; right: 88px; top: 200px; bottom: 150px; display: flex; flex-direction: column; justify-content: center; }
+  .texto h2 { font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 40px; }
+  .texto p { font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1.12; letter-spacing: -1.5px; }
+
+  /* dato */
+  .dato .body { margin-top: 170px; }
+  .big { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 520px; line-height: .85; letter-spacing: -20px; color: var(--accent); }
+  .dato p { font-family: var(--display); font-weight: 700; font-size: 64px; line-height: 1.12; letter-spacing: -1px; margin-top: 40px; max-width: 860px; }
+
+  /* podio */
+  
+  .cat { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 56px; }
+  .medal { display: flex; align-items: center; gap: 40px; padding: 40px 0; border-top: 2px solid var(--line); }
+  .medal:last-of-type { border-bottom: 2px solid var(--line); }
+  .disc { flex: none; width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center;
+          font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: 2px; color: #0d0d0d; }
+  .oro .disc { background: linear-gradient(145deg, #ffe27a, #d4a017); }
+  .plata .disc { background: linear-gradient(145deg, #f2f2f2, #9da3a8); }
+  .who .n { font-family: var(--display); font-weight: 900; font-size: 80px; line-height: 1; letter-spacing: -2px; }
+  .plata .who .n { font-size: 58px; }
+  .who .t { font-size: 32px; color: var(--muted); margin-top: 12px; }
+  .detalle { font-size: 44px; line-height: 1.3; margin-top: 56px; color: var(--ink); }
+  .detalle::before { content: "→ "; color: var(--accent); font-weight: 800; }
+
+  /* lista */
+  
+  .lista h2 { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 92px; letter-spacing: -2px; word-spacing: .14em; text-transform: uppercase; margin-bottom: 50px; }
+  .lista ol { list-style: none; counter-reset: n; }
+  .lista li { counter-increment: n; display: flex; align-items: baseline; gap: 34px; padding: 26px 0; border-top: 2px solid var(--line);
+              font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 1.15; letter-spacing: -.5px; }
+  .lista li::before { content: counter(n); flex: none; width: 70px; font-weight: 900; font-style: italic; font-size: 64px; color: var(--accent); }
+
+  /* cierre */
+  .cierre .body { position: absolute; left: 88px; right: 88px; top: 330px; }
+  .cierre p.q { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 96px; line-height: 1.05; letter-spacing: -2px; word-spacing: .12em; }
+  .cta { margin-top: 70px; display: inline-block; font-family: var(--display); font-weight: 800; font-size: 34px;
+         color: var(--bg); background: var(--accent); padding: 18px 30px; border-radius: 4px; }
+  .fuente { margin-top: 40px; font-size: 26px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  // Colores por sección
+  const SECCIONES = {
+    results: { nombre: "Results",     color: "#f5c518" },
+    news:    { nombre: "News",        color: "#ff5a36" },
+    beef:    { nombre: "Beef Watch",  color: "#ff2e63" },
+    subs:    { nombre: "Sick Subs",   color: "#d7ff3a" },
+    ref:     { nombre: "Ref Fails",   color: "#b388ff" },
+    gym:     { nombre: "Gym Culture", color: "#3ddc97" },
+    mattalk: { nombre: "Mat Talk",    color: "#4fc3f7" }
+  };
+  // escapa HTML y evita cortes de línea dentro de palabras con guion (no-gi, 3-0)
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>');
+
+  function marco(pieza, i, total, interior, clase) {
+    const sec = SECCIONES[pieza.seccion];
+    return `<section class="slide ${clase}" style="--accent:${sec.color}">
+      <div class="top"><div class="logo">BJJ <span>DUMP</span></div><div class="tag">${sec.nombre}</div></div>
+      <div class="body">${interior}</div>
+      <div class="bottom"><div>@bjjdump</div><div class="count">${String(i+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}</div></div>
+    </section>`;
+  }
+
+  const RENDER = {
+    portada: s => `<div class="kicker">${esc(s.kicker)}</div><h1>${esc(s.titulo)}</h1><div class="bar"></div><div class="sub">${esc(s.subtitulo)}</div>`,
+    texto:   s => `<h2>${esc(s.titulo)}</h2><p>${esc(s.texto)}</p>`,
+    dato:    s => `<div class="big">${esc(s.numero)}</div><p>${esc(s.texto)}</p>`,
+    podio:   s => `<div class="cat">${esc(s.categoria)}</div>
+      <div class="medal oro"><div class="disc">ORO</div><div class="who"><div class="n">${esc(s.oro)}</div><div class="t">${esc(s.equipo)}</div></div></div>
+      ${s.plata ? `<div class="medal plata"><div class="disc">PLATA</div><div class="who"><div class="n">${esc(s.plata)}</div><div class="t">${esc(s.plata_equipo)}</div></div></div>` : ""}
+      ${s.detalle ? `<div class="detalle">${esc(s.detalle)}</div>` : ""}`,
+    lista:   s => `<h2>${esc(s.titulo)}</h2><ol>${s.items.map(x => `<li><span>${esc(x)}</span></li>`).join("")}</ol>`,
+    cierre:  s => `<p class="q">${esc(s.texto)}</p><div class="cta">Síguenos en @bjjdump</div>${s.fuente ? `<div class="fuente">${esc(s.fuente)}</div>` : ""}`
+  };
+
+  // window.PIEZA lo inyecta el script de render
+  window.dibujar = function(pieza) {
+    const slides = pieza.carrusel.slides;
+    document.getElementById("root").innerHTML =
+      slides.map((s, i) => marco(pieza, i, slides.length, RENDER[s.tipo](s), s.tipo)).join("");
+  };
+</script>
+</body>
+</html>

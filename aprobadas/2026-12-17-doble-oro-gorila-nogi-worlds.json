@@ -1,0 +1,92 @@
+{
+  "id": "2026-12-17-doble-oro-gorila-nogi-worlds",
+  "fecha": "2026-12-17",
+  "seccion": "results",
+  "titular": "Doble oro para Jaworski y Kapuscinska en el Mundial no-gi",
+  "bajada": "Los dos cinturones negros de Academia Gorila ganaron su categoría y el absoluto en Las Vegas.",
+  "cuerpo": "El Mundial no-gi de la IBJJF (Las Vegas, 10 al 12 de diciembre) tuvo dos nombres propios, y los dos salen de la misma academia: **Academia Gorila**.\n\n**Pawel Jaworski** ganó el medio pesado, con Franco Manuel D. Palomino en el segundo puesto, y después se llevó el absoluto con un **Z-lock** sobre Elder Cruz.\n\n**Martyna Kapuscinska** hizo lo mismo en femenino: armbar a Salla Simola en la final de medio pesado y oro en el absoluto, con Elisabeth Clay en el segundo puesto.\n\nLos dos títulos absolutos de cinturón negro, el masculino y el femenino, se fueron a la misma academia.\n\nOtras finales que terminaron por sumisión: Cole Abate (heel hook), Luuk van Nieuwamerongen (armbar), Ashlee Funegra (armbar) y Helena Crevar (heel hook).",
+  "caption": "Una academia, dos dobles oros 🥇🥇\n\nPawel Jaworski y Martyna Kapuscinska, los dos de Academia Gorila, ganaron su categoría Y el absoluto en el Mundial no-gi de Las Vegas. Jaworski cerró el absoluto con un Z-lock.\n\n¿Quién fue tu MVP del torneo?\n\nFuente: IBJJF / FloGrappling",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#nogi",
+    "#ibjjf",
+    "#nogiworlds"
+  ],
+  "fuentes": [
+    {
+      "nombre": "IBJJF — Resultados World No-Gi 2026",
+      "url": "https://ibjjf.com/events/3033/results",
+      "nivel": "A"
+    },
+    {
+      "nombre": "IBJJF — World IBJJF Jiu-Jitsu No-Gi Championship 2026 (fechas y sede)",
+      "url": "https://ibjjf.com/events/world-ibjjf-jiu-jitsu-no-gi-championship-2026",
+      "nivel": "A"
+    },
+    {
+      "nombre": "FloGrappling — Every Black Belt Champion",
+      "url": "https://www.flograppling.com/articles/16609215-2026-ibjjf-no-gi-worlds-results-black-belt-champions",
+      "nivel": "B"
+    },
+    {
+      "nombre": "FloGrappling — Live Updates: Black Belt Finals",
+      "url": "https://www.flograppling.com/articles/16581764-2026-ibjjf-no-gi-worlds-live-updates-black-belt-finals",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Porradanutra — No-Gi Worlds 2026 Results",
+      "url": "https://www.porradanutra.com/articles/events/ibjjf-no-gi-worlds-2026",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "podio",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "MUNDIAL NO-GI 2026",
+        "titulo": "Una academia, dos dobles oros",
+        "subtitulo": "Las Vegas · 10–12 diciembre"
+      },
+      {
+        "tipo": "podio",
+        "categoria": "Masculino · Medio pesado + Absoluto",
+        "oro": "Pawel Jaworski",
+        "equipo": "Academia Gorila",
+        "detalle": "Absoluto ganado con Z-lock a Elder Cruz"
+      },
+      {
+        "tipo": "podio",
+        "categoria": "Femenino · Medio pesado + Absoluto",
+        "oro": "Martyna Kapuscinska",
+        "equipo": "Academia Gorila",
+        "detalle": "Armbar en la final de medio pesado"
+      },
+      {
+        "tipo": "dato",
+        "numero": "2",
+        "texto": "títulos absolutos de cinturón negro para la misma academia"
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Quién fue tu MVP del Mundial no-gi?",
+        "fuente": "Fuente: IBJJF / FloGrappling"
+      }
+    ]
+  },
+  "reel": null,
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Aprobada con correcciones: (1) el rival de Jaworski en la final de medio pesado figura como 'Franco Diaz' en Flo y como 'Franco Manuel D. Palomino' en la IBJJF: se usa el nombre oficial. (2) Se quitan '5 campeones de AOJ', 'Elder Cruz campeón del súper pesado' y los métodos 'por decisión': solo estaban en FloGrappling (una sola fuente B). (3) Los métodos por sumisión se confirman con FloGrappling + Porradanutra; los podios de Gorila, con la IBJJF.",
+    "checklist": {
+      "datos_en_fuentes": true,
+      "regla_fuentes": true,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
+  }
+}

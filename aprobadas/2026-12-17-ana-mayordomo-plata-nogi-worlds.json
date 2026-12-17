@@ -1,0 +1,92 @@
+{
+  "id": "2026-12-17-ana-mayordomo-plata-nogi-worlds",
+  "fecha": "2026-12-17",
+  "seccion": "results",
+  "titular": "Ana Mayordomo, plata en el Mundial no-gi de cinturón negro",
+  "bajada": "La española llegó a la final de peso pluma en Las Vegas y perdió por puntos ante Sabrina Gondim. Es su segunda plata seguida en el torneo.",
+  "cuerpo": "**Ana Mayordomo** volvió a meterse en la final del Mundial no-gi de la IBJJF. La española, que compite por **Kingsway Jiu-Jitsu**, se colgó la plata en peso pluma (125 lb) de cinturón negro en Las Vegas.\n\nEn la final cayó por puntos ante **Sabrina Gondim** (Fight Sports), que se quedó con el oro.\n\nEs la segunda plata consecutiva de Mayordomo en el Mundial no-gi: en la edición de 2025 también terminó segunda en la misma categoría.\n\nPara el BJJ en español, tener a una atleta en la final de cinturón negro del torneo no-gi más importante de la IBJJF dos años seguidos no es poca cosa.",
+  "caption": "Plata para España en el Mundial no-gi 🥈🇪🇸\n\nAna Mayordomo (Kingsway Jiu-Jitsu) llegó a la final de peso pluma de cinturón negro y cayó por puntos ante Sabrina Gondim. Segunda plata seguida en el torneo.\n\nFuente: IBJJF / FloGrappling",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#nogi",
+    "#ibjjf",
+    "#bjjespaña"
+  ],
+  "fuentes": [
+    {
+      "nombre": "IBJJF — Resultados World No-Gi 2026 (Female Adult Black Feather)",
+      "url": "https://ibjjf.com/events/3033/results",
+      "nivel": "A"
+    },
+    {
+      "nombre": "FloGrappling — Every Black Belt Champion",
+      "url": "https://www.flograppling.com/articles/16609215-2026-ibjjf-no-gi-worlds-results-black-belt-champions",
+      "nivel": "B"
+    },
+    {
+      "nombre": "IBJJF — Ana Mayordomo, Spain's Bright Young Star",
+      "url": "https://ibjjf.com/news/ana-mayordomo-spain-s-bright-young-star",
+      "nivel": "A"
+    },
+    {
+      "nombre": "BJJ Metrics — Ana Mayordomo Garcia (World No-Gi 2025, 2.º)",
+      "url": "https://bjjmetrics.com/fighter/ana-mayordomo-garcia",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Tatami Fightwear — Ana Mayordomo (plata No Gi Worlds 2025)",
+      "url": "https://au.tatamifightwear.com/blogs/athletes/ana-mayordomo",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Porradanutra — No-Gi Worlds 2026 Results",
+      "url": "https://www.porradanutra.com/articles/events/ibjjf-no-gi-worlds-2026",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "podio",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "MUNDIAL NO-GI 2026",
+        "titulo": "Plata para España",
+        "subtitulo": "Cinturón negro · Peso pluma"
+      },
+      {
+        "tipo": "podio",
+        "categoria": "Femenino · Pluma (125 lb)",
+        "oro": "Sabrina Gondim",
+        "equipo": "Fight Sports",
+        "plata": "Ana Mayordomo",
+        "plata_equipo": "Kingsway Jiu-Jitsu",
+        "detalle": "Final ganada por puntos"
+      },
+      {
+        "tipo": "dato",
+        "numero": "2",
+        "texto": "platas seguidas de Mayordomo en el Mundial no-gi (2025 y 2026)"
+      },
+      {
+        "tipo": "cierre",
+        "texto": "El BJJ en español también juega finales.",
+        "fuente": "Fuente: IBJJF / FloGrappling"
+      }
+    ]
+  },
+  "reel": null,
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Todos los datos confirmados: resultado y equipo (IBJJF, A), final por puntos (Flo + Porradanutra), nacionalidad (IBJJF, A), plata 2025 (BJJ Metrics + Tatami).",
+    "checklist": {
+      "datos_en_fuentes": true,
+      "regla_fuentes": true,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
+  }
+}
