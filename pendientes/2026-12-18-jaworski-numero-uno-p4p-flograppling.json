@@ -1,0 +1,116 @@
+{
+  "id": "2026-12-18-jaworski-numero-uno-p4p-flograppling",
+  "fecha": "2026-12-18",
+  "seccion": "news",
+  "titular": "Jaworski, nuevo número 1 libra por libra del ranking no-gi de Flo",
+  "bajada": "Tras su doble oro en el Mundial no-gi, el polaco encabeza el ranking masculino. Kapuscinska sube al 2 en femenino.",
+  "cuerpo": "El ranking no-gi de **FloGrappling** se actualizó después del Mundial no-gi de la IBJJF (Las Vegas, 10 al 12 de diciembre) y tiene acento polaco.\n\n**Pawel Jaworski** (Academia Gorila) es el nuevo **número 1 libra por libra** masculino. Llega después de su doble oro en Las Vegas: ganó el medio pesado y después el absoluto, con un Z-lock sobre Elder Cruz en la final. Detrás de él, en el número 2, queda **Luke Griffith** (Kingsway).\n\nEn femenino, **Martyna Kapuscinska**, también de Academia Gorila y también doble oro en el Mundial (medio pesado y absoluto), saltó al **número 2** libra por libra desde fuera del top 20, según FloGrappling. El número 1 sigue siendo **Helena Crevar** (Kingsway).\n\nAsí, la misma academia que se llevó los dos absolutos de cinturón negro en Las Vegas coloca ahora a sus dos campeones arriba del ranking: uno en la cima y otra a un paso.\n\nEl ranking de FloGrappling lleva fecha del 15 de diciembre de 2026.",
+  "caption": "Polonia arriba del todo 🇵🇱\n\nPawel Jaworski es el nuevo número 1 libra por libra del ranking no-gi de FloGrappling tras su doble oro en el Mundial. Martyna Kapuscinska, de la misma academia, sube al número 2 en femenino desde fuera del top 20.\n\n¿Merecido o todavía falta?\n\nFuente: FloGrappling",
+  "hashtags": [
+    "#bjj",
+    "#grappling",
+    "#nogi",
+    "#jiujitsu",
+    "#ibjjf"
+  ],
+  "fuentes": [
+    {
+      "nombre": "FloGrappling — Rankings Update! Poland's Powerhouses Surge Toward P4P Top After No-Gi Worlds Takeover",
+      "url": "https://www.flograppling.com/articles/16628542-pawel-jaworski-new-1-p4p-grappler-after-no-gi-worlds-double-gold",
+      "nivel": "B"
+    },
+    {
+      "nombre": "FloGrappling — Ranking oficial no-gi: Men's P4P",
+      "url": "https://www.flograppling.com/rankings/11183335-the-official-flograppling-no-gi-rankings/56703-mens-pound-for-pound-no-gi-rankings",
+      "nivel": "B"
+    },
+    {
+      "nombre": "FloGrappling — Ranking oficial no-gi: Women's P4P",
+      "url": "https://www.flograppling.com/rankings/11183335-the-official-flograppling-no-gi-rankings/56714-womens-pound-for-pound-no-gi-rankings",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Yahoo Sports (FloSports) — Rankings Update! Poland's Powerhouses Surge Toward P4P Top",
+      "url": "https://sports.yahoo.com/general/articles/rankings-polands-powerhouses-surge-toward-151628694.html",
+      "nivel": "B"
+    },
+    {
+      "nombre": "IBJJF — Resultados World No-Gi 2026",
+      "url": "https://ibjjf.com/events/3033/results",
+      "nivel": "A"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "ranking",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "RANKING NO-GI · FLOGRAPPLING",
+        "titulo": "Jaworski, número 1 libra por libra",
+        "subtitulo": "Actualización tras el Mundial no-gi 2026"
+      },
+      {
+        "tipo": "lista",
+        "titulo": "Masculino",
+        "items": [
+          "1. Pawel Jaworski · Academia Gorila",
+          "2. Luke Griffith · Kingsway"
+        ]
+      },
+      {
+        "tipo": "lista",
+        "titulo": "Femenino",
+        "items": [
+          "1. Helena Crevar · Kingsway",
+          "2. Martyna Kapuscinska · Academia Gorila"
+        ]
+      },
+      {
+        "tipo": "dato",
+        "numero": "2",
+        "texto": "oros de Jaworski en el Mundial no-gi 2026: medio pesado y absoluto"
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Merecido o todavía falta?",
+        "fuente": "Fuente: FloGrappling"
+      }
+    ]
+  },
+  "reel": {
+    "eco": "Número uno",
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "Ranking no-gi de FloGrappling",
+        "texto": "*Jaworski* es el nuevo *número 1*",
+        "voz": "Pawel Jaworski es el nuevo número uno libra por libra del ranking no-gi de FloGrappling."
+      },
+      {
+        "tipo": "dato",
+        "numero": "2",
+        "texto": "oros de Jaworski en el Mundial no-gi 2026: medio pesado y absoluto",
+        "voz": "Llega después de ganar dos oros en el Mundial no-gi: medio pesado y absoluto."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Final del absoluto: *Z-lock* a Elder Cruz",
+        "voz": "En la final del absoluto finalizó a Elder Cruz con un Z-lock."
+      },
+      {
+        "tipo": "frase",
+        "texto": "*Kapuscinska* sube al número 2 desde fuera del top 20",
+        "voz": "Y Martyna Kapuscinska, de su misma academia, saltó al número dos femenino desde fuera del top veinte."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Merecido o *todavía falta*?",
+        "voz": "¿Es merecido, o todavía le falta?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ]
+  }
+}

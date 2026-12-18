@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-18-solo-flow",
+  "fecha": "2026-12-18",
+  "seccion": "gym",
+  "titular": "\"Solo flow\": las cinco fases de una rolada que se fue de las manos",
+  "bajada": "Empieza con una sonrisa y un choque de manos. Termina con los dos mirando el reloj.",
+  "cuerpo": "Todos lo vivimos. Alguien se acerca al final de la clase, te choca la mano y te dice \"solo flow, eh\". Tú asientes. Empieza el viaje:\n\n1. **Minuto uno.** Choque de manos, sonrisas, guardia relajada. Hasta hay charla sobre el fin de semana.\n2. **Minuto dos.** Te pasa la guardia un poco más rápido de lo que esperabas. Ajustas, todavía en paz.\n3. **Minuto tres.** Aparece el primer grip con fuerza. Nadie dice nada. Los dos saben lo que acaba de pasar.\n4. **Minuto cuatro.** Ya nadie habla. Se oye respirar desde el otro lado del tatami y el profe mira de reojo.\n5. **Suena el reloj.** \"Buen flow\", dicen los dos, empapados, y se van a por agua sin mirarse.\n\nEl flow es un acuerdo de paz que nadie firmó. Y aun así, la próxima vez, lo volvemos a prometer. ¿En qué minuto se rompe en tu academia?",
+  "caption": "\"Solo flow, eh\" 🌊➡️🔥\n\nMinuto uno: sonrisas. Minuto tres: el primer grip con fuerza. Minuto cuatro: ya nadie habla. Al final, los dos: \"buen flow\".\n\n¿En qué minuto se rompe en tu academia? 👇",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#bjjmemes",
+    "#flowroll"
+  ],
+  "fuentes": [],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "meme",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GYM CULTURE",
+        "titulo": "\"Solo flow\"",
+        "subtitulo": "Las cinco fases de una rolada que se fue de las manos"
+      },
+      {
+        "tipo": "lista",
+        "titulo": "La escalada",
+        "items": [
+          "Minuto 1: sonrisas y charla",
+          "Minuto 2: pasa la guardia rápido",
+          "Minuto 3: el primer grip con fuerza",
+          "Minuto 4: ya nadie habla",
+          "Reloj: \"buen flow\""
+        ]
+      },
+      {
+        "tipo": "texto",
+        "titulo": "La verdad",
+        "texto": "El flow es un acuerdo de paz que nadie firmó."
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿En qué minuto se rompe en tu academia?",
+        "fuente": ""
+      }
+    ]
+  },
+  "reel": null
+}

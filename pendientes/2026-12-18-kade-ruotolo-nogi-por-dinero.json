@@ -1,0 +1,105 @@
+{
+  "id": "2026-12-18-kade-ruotolo-nogi-por-dinero",
+  "fecha": "2026-12-18",
+  "seccion": "mattalk",
+  "titular": "Kade Ruotolo: dejar el gi por el no-gi fue \"puramente\" por dinero",
+  "bajada": "Kade Ruotolo contó en un podcast que él y su gemelo Tye pasaron al no-gi hacia los 15 años porque ahí estaban las bolsas.",
+  "cuerpo": "**Kade Ruotolo** fue directo cuando le preguntaron por qué él y su hermano gemelo **Tye** dejaron el gi: por dinero.\n\nEn una entrevista en podcast publicada en YouTube y recogida por BJJEE y BJJDOC, Kade explicó que de chicos eran \"full gi guys\" y que el cambio al no-gi empezó alrededor de los 15 años:\n\n> *\"Probably like 15, right around 15 is when we started to make that transition to no-gi. And that was purely money motivated.\"*\n> (\"Probablemente a los 15, más o menos a los 15 empezamos a hacer la transición al no-gi. Y eso fue puramente por dinero\").\n\nSu razonamiento: \"All the opportunities to get paid that were coming to the sport were no-gi for whatever reason\" (\"todas las oportunidades de cobrar que llegaban al deporte eran no-gi, por la razón que fuera\").\n\nEl gi, de todas formas, sigue en su lista: \"A black belt gi world title is definitely something I still want to run back there and grab\" (\"un título mundial de cinturón negro con gi es algo que todavía quiero volver a buscar\").",
+  "caption": "\"Eso fue puramente por dinero\" 💰🥋\n\nKade Ruotolo contó que él y Tye dejaron el gi por el no-gi hacia los 15 años porque las bolsas estaban en el no-gi. Eso sí: el Mundial de negras con gi sigue en su lista.\n\n¿Lo verías volver al kimono?\n\nFuente: entrevista en podcast vía BJJEE y BJJDOC",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#grappling",
+    "#nogi",
+    "#ruotolo"
+  ],
+  "fuentes": [
+    {
+      "nombre": "BJJEE — Kade Ruotolo: \"We Left Gi For No-Gi 'Purely' For The Money\"",
+      "url": "https://www.bjjee.com/bjj-news/kade-ruotolo-we-left-gi-for-no-gi-purely-for-the-money/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "BJJDOC — Kade Ruotolo Admits Nogi Switch Was Entirely Financially Motivated",
+      "url": "https://bjjdoc.com/2026/12/17/kade-ruotolo-admits-nogi-switch-was-entirely-financially-motivated/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Entrevista a Kade Ruotolo (YouTube)",
+      "url": "https://www.youtube.com/watch?v=NcHa-jxKCe0",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "quien-dijo",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "KADE RUOTOLO",
+        "titulo": "Del gi al no-gi: \"puramente por dinero\"",
+        "subtitulo": "Lo que contó en un podcast"
+      },
+      {
+        "tipo": "dato",
+        "numero": "15",
+        "texto": "años tenían Kade y Tye cuando empezaron a pasarse al no-gi"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Por qué",
+        "texto": "\"Todas las oportunidades de cobrar que llegaban al deporte eran no-gi, por la razón que fuera.\""
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Lo pendiente",
+        "texto": "\"Un título mundial de cinturón negro con gi es algo que todavía quiero volver a buscar.\""
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Lo verías volver al kimono?",
+        "fuente": "Fuente: entrevista en podcast vía BJJEE / BJJDOC"
+      }
+    ]
+  },
+  "reel": {
+    "eco": "Gi o no-gi",
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "Kade Ruotolo",
+        "texto": "*Ruotolo* dejó el gi *por dinero*",
+        "voz": "Kade Ruotolo lo admite: dejó el gi por dinero."
+      },
+      {
+        "tipo": "dato",
+        "numero": "15",
+        "texto": "años tenían Kade y su gemelo Tye cuando empezaron a pasarse al no-gi",
+        "voz": "Él y su gemelo Tye empezaron a pasarse al no-gi alrededor de los quince años."
+      },
+      {
+        "tipo": "frase",
+        "texto": "\"Eso fue *puramente* por dinero\"",
+        "voz": "Según Kade, eso fue puramente por dinero."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Las bolsas estaban en el *no-gi*",
+        "voz": "Las oportunidades de cobrar que llegaban al deporte eran todas sin kimono."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Pero el Mundial de negras con gi *sigue en su lista*",
+        "voz": "Pero el título mundial de cinturón negro con gi sigue en su lista."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Vuelve al *kimono*?",
+        "voz": "¿Lo veremos volver al kimono?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ]
+  }
+}

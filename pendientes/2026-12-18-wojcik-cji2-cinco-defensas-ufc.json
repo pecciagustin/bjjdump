@@ -1,0 +1,109 @@
+{
+  "id": "2026-12-18-wojcik-cji2-cinco-defensas-ufc",
+  "fecha": "2026-12-18",
+  "seccion": "mattalk",
+  "titular": "Wojcik: CJI 2 le pagó más que cinco defensas de un título de UFC BJJ",
+  "bajada": "Chris Wojcik explicó en el podcast Weslee Weighs In por qué eligió el Craig Jones Invitational y lo que ganó allí.",
+  "cuerpo": "**Chris Wojcik** puso números a una de las discusiones del año en el grappling: cuánto paga cada evento.\n\nEn el podcast **Weslee Weighs In**, Wojcik dijo que ganó más dinero en el **Craig Jones Invitational 2** que lo que habría cobrado defendiendo un cinturón de UFC BJJ unas cinco veces. Sus palabras, según recogen BJJEE y BJJDOC:\n\n> *\"I still made more money from CJI 2 than I would have made if I defended my UFC belt like five times.\"*\n> (\"Aun así gané más dinero con CJI 2 del que habría ganado si hubiera defendido mi cinturón de UFC como cinco veces\").\n\nEn CJI 2 compitió en un equipo de cinco que se repartió un premio de **1 millón de dólares**.\n\nWojcik también contó por qué no estuvo en el reality show de UFC: \"I ended up pulling out of the show because I was told that if I was on the show I wouldn't be able to do CJI 2\" (\"terminé retirándome del show porque me dijeron que, si estaba en el show, no podría hacer CJI 2\").\n\nLa entrevista completa está en el canal de YouTube del podcast.",
+  "caption": "Cinco defensas de título vs. un fin de semana en CJI 💸\n\nChris Wojcik dijo en el podcast Weslee Weighs In que CJI 2 le pagó más que defender un cinturón de UFC BJJ \"como cinco veces\". Su equipo de cinco se repartió 1 millón de dólares.\n\n¿Dónde competirías tú: cinturón o bolsa?\n\nFuente: Weslee Weighs In vía BJJEE y BJJDOC",
+  "hashtags": [
+    "#bjj",
+    "#grappling",
+    "#jiujitsu",
+    "#cji",
+    "#ufcbjj"
+  ],
+  "fuentes": [
+    {
+      "nombre": "BJJEE — Chris Wojcik Says CJI 2 Paid Him 5x More Than A UFC BJJ Title Defense Would Have",
+      "url": "https://www.bjjee.com/bjj-news/chris-wojcik-says-cji-2-paid-him-5x-more-than-a-ufc-bjj-title-defense-would-have/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "BJJDOC — Former B Team Member Reveals UFC BJJ Pays 5x Less Than CJI 2",
+      "url": "https://bjjdoc.com/2026/12/16/former-b-team-member-reveals-ufc-bjj-pays-5x-less-than-cji-2/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Weslee Weighs In — Entrevista a Chris Wojcik (YouTube)",
+      "url": "https://www.youtube.com/watch?v=f_liF9a-Yco",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "quien-dijo",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "CHRIS WOJCIK · WESLEE WEIGHS IN",
+        "titulo": "CJI 2 > cinco defensas de UFC BJJ",
+        "subtitulo": "Lo que dijo sobre el dinero del grappling"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "La frase",
+        "texto": "\"Gané más dinero con CJI 2 del que habría ganado si hubiera defendido mi cinturón de UFC como cinco veces.\""
+      },
+      {
+        "tipo": "dato",
+        "numero": "1M $",
+        "texto": "premio que se repartió su equipo de cinco en CJI 2"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "El reality",
+        "texto": "Se retiró del show de UFC: le dijeron que, si participaba, no podría competir en CJI 2."
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Cinturón o bolsa: dónde competirías tú?",
+        "fuente": "Fuente: Weslee Weighs In vía BJJEE / BJJDOC"
+      }
+    ]
+  },
+  "reel": {
+    "eco": "CJI vs UFC",
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "Chris Wojcik · podcast Weslee Weighs In",
+        "texto": "*Wojcik*: CJI pagó más que *cinco* títulos",
+        "voz": "Chris Wojcik dice que el Craig Jones Invitational le pagó más que cinco defensas de un título de UFC."
+      },
+      {
+        "tipo": "vs",
+        "a": "CJI 2",
+        "a_sub": "Craig Jones Invitational",
+        "b": "UFC BJJ",
+        "b_sub": "Defensa de cinturón",
+        "voz": "Craig Jones Invitational contra UFC BJJ. Y la cuenta no está pareja."
+      },
+      {
+        "tipo": "dato",
+        "numero": "5",
+        "texto": "defensas de título de UFC BJJ que, según Wojcik, no igualan lo que cobró en CJI 2",
+        "voz": "Según Wojcik, ni cinco defensas de título le habrían dado lo que cobró en CJI 2."
+      },
+      {
+        "tipo": "dato",
+        "numero": "1.000.000",
+        "texto": "dólares de premio para el equipo de cinco de Wojcik en CJI 2",
+        "voz": "Su equipo de cinco se repartió un millón de dólares."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Dejó el reality de UFC para poder ir a *CJI 2*",
+        "voz": "Y se bajó del reality de UFC porque le dijeron que, si estaba en el show, no podría competir en CJI 2."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Cinturón o *bolsa*?",
+        "voz": "¿Tú qué eliges: el cinturón o la bolsa?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ]
+  }
+}
