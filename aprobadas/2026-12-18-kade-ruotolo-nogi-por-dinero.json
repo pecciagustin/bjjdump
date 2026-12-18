@@ -101,5 +101,17 @@
         "tipo": "cierre"
       }
     ]
+  },
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Aprobada a pedido del responsable. Cambio al no-gi hacia los 15 años y citas textuales: BJJEE + BJJDOC, con enlace a la entrevista en YouTube.",
+    "checklist": {
+      "datos_en_fuentes": true,
+      "regla_fuentes": true,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
   }
 }

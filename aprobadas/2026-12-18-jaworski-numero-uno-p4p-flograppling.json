@@ -112,5 +112,17 @@
         "tipo": "cierre"
       }
     ]
+  },
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Aprobada a pedido del responsable. Ranking: artículo y páginas del ranking de FloGrappling (+ Yahoo Sports); doble oro y Z-lock a Elder Cruz: resultados de la IBJJF (A). Se quitaron el resto del top y los porcentajes de sumisión (una sola fuente).",
+    "checklist": {
+      "datos_en_fuentes": true,
+      "regla_fuentes": true,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
   }
 }

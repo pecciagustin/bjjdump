@@ -105,5 +105,17 @@
         "tipo": "cierre"
       }
     ]
+  },
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Aprobada a pedido del responsable. Frase de Wojcik, equipo de cinco con premio de 1 millón de dólares y retirada del reality: BJJEE + BJJDOC, con enlace a la entrevista en Weslee Weighs In.",
+    "checklist": {
+      "datos_en_fuentes": true,
+      "regla_fuentes": true,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true
+    }
   }
 }
