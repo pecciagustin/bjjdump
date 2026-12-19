@@ -90,5 +90,18 @@
         "tipo": "cierre"
       }
     ]
+  },
+  "editor": {
+    "decision": "descartada",
+    "motivo": "No se pudo verificar: la Edición no pudo abrir ninguna de las URLs de fuentes en esta ejecución (acceso web bloqueado). Sin comprobar los datos, se descarta.",
+    "checklist": {
+      "datos_en_fuentes": false,
+      "regla_fuentes": false,
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true,
+      "fechas_absolutas": false
+    }
   }
 }

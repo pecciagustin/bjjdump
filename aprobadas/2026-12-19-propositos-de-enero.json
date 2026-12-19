@@ -56,5 +56,18 @@
       }
     ]
   },
-  "reel": null
+  "reel": null,
+  "editor": {
+    "decision": "aprobada",
+    "motivo": "Pieza de humor sin personas, equipos ni hechos reales: no necesita fuentes. Sin fechas de eventos. Titular de 69 caracteres.",
+    "checklist": {
+      "datos_en_fuentes": "n/a",
+      "regla_fuentes": "n/a",
+      "tema_sensible": "n/a",
+      "voz_y_titular": true,
+      "no_repetida": true,
+      "sin_imagenes_ajenas": true,
+      "fechas_absolutas": "n/a"
+    }
+  }
 }
