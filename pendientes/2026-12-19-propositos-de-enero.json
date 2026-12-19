@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-19-propositos-de-enero",
+  "fecha": "2026-12-19",
+  "seccion": "gym",
+  "titular": "Los propósitos de enero de todo practicante (y su versión de febrero)",
+  "bajada": "Cada enero prometemos entrenar más, estirar y dejar de rolar a muerte. Cada febrero, la realidad negocia.",
+  "cuerpo": "Llega fin de año y en todas las academias pasa lo mismo: alguien anuncia en el vestuario que **este año sí**.\n\nEstos son los propósitos clásicos y cómo suelen llegar a febrero:\n\n- **\"Voy a entrenar cinco días por semana.\"** Febrero: tres, y uno es open mat de charla.\n- **\"Voy a estirar antes y después.\"** Febrero: dos rotaciones de cuello mientras te atas el cinturón.\n- **\"Este año aprendo leg locks de verdad.\"** Febrero: sabes entrar al heel hook, salir todavía no.\n- **\"Nada de rolar a muerte, solo flow.\"** Febrero: ya sabemos cómo termina el solo flow.\n- **\"Voy a tomar notas de cada clase.\"** Febrero: una libreta con tres páginas y un dibujo de una guardia que nadie entiende.\n\nNada de esto está mal. El único propósito que de verdad importa es el de siempre: **seguir apareciendo**. Tres días por semana en febrero valen más que cinco en un papel.\n\nFeliz año en el tatami.",
+  "caption": "\"Este año sí\" 📝➡️😅\n\nEnero: cinco días por semana, estirar siempre, aprender leg locks y nada de rolar a muerte. Febrero: tres días, dos rotaciones de cuello y \"solo flow\".\n\nEl único propósito que cuenta: seguir apareciendo.\n\n¿Cuál es tu propósito de jiu-jitsu para el año nuevo? 👇",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#grappling",
+    "#bjjlife",
+    "#bjjhumor"
+  ],
+  "fuentes": [],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "meme",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "GYM CULTURE",
+        "titulo": "Propósitos de enero",
+        "subtitulo": "Y cómo llegan a febrero"
+      },
+      {
+        "tipo": "lista",
+        "titulo": "Enero",
+        "items": [
+          "Entrenar cinco días por semana",
+          "Estirar antes y después",
+          "Aprender leg locks de verdad",
+          "Nada de rolar a muerte"
+        ]
+      },
+      {
+        "tipo": "lista",
+        "titulo": "Febrero",
+        "items": [
+          "Tres días (uno es open mat de charla)",
+          "Dos rotaciones de cuello",
+          "Entras al heel hook, salir todavía no",
+          "\"Solo flow\""
+        ]
+      },
+      {
+        "tipo": "texto",
+        "titulo": "El único que cuenta",
+        "texto": "Seguir apareciendo."
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Cuál es tu propósito de jiu-jitsu para el año nuevo?",
+        "fuente": ""
+      }
+    ]
+  },
+  "reel": null
+}

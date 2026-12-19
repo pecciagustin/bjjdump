@@ -1,0 +1,99 @@
+{
+  "id": "2026-12-19-mighty-mouse-aura-competir-seguido",
+  "fecha": "2026-12-19",
+  "seccion": "mattalk",
+  "titular": "Mighty Mouse: competir tan seguido le quita el aura a los atletas",
+  "bajada": "Demetrious Johnson habló con Ariel Helwani sobre el precio de verse en tantos eventos, del MMA al grappling.",
+  "cuerpo": "**Demetrious \"Mighty Mouse\" Johnson** abrió una discusión que toca de lleno al grappling: ¿qué pierde un atleta cuando compite en todas partes?\n\nEn una charla con **Ariel Helwani**, recogida por **BJJEE** y **BJJDOC**, Johnson dijo que hoy los atletas tienen más plataformas para competir y ganar dinero, pero que esa frecuencia tiene un costo: se pierde el \"aura\" de las estrellas.\n\nPuso un ejemplo:\n\n> *\"The only time you get to see Ilia Topuria compete is when he competes in the UFC.\"*\n> (\"La única vez que puedes ver competir a Ilia Topuria es cuando compite en UFC\").\n\nAun así, no lo planteó como algo solo negativo:\n\n> *\"It can be a bad thing and it can be a good thing.\"*\n> (\"Puede ser algo malo y puede ser algo bueno\").\n\nPara explicarlo, Johnson usó una analogía con las películas de Marvel y los Avengers.\n\nLa conversación completa circuló en redes a través de la cuenta Red Corner MMA.",
+  "caption": "¿Ver a tus ídolos todos los meses les quita magia? 🐭\n\nDemetrious Johnson le dijo a Ariel Helwani que competir tan seguido le quita el \"aura\" a los atletas. Su ejemplo: a Ilia Topuria solo lo ves cuando pelea en UFC. Aunque admite que \"puede ser algo malo y puede ser algo bueno\".\n\n¿Prefieres ver a tus ídolos seguido o que cada combate sea un evento?\n\nFuente: BJJEE, BJJDOC",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#grappling",
+    "#demetriousjohnson",
+    "#mightymouse"
+  ],
+  "fuentes": [
+    {
+      "nombre": "BJJEE — Demetrious Johnson Says Constant Competing Is Eroding The \"Mystic Aura\" Of Fighters",
+      "url": "https://www.bjjee.com/bjj-news/demetrious-johnson-says-constant-competing-is-eroding-the-mystic-aura-of-fighters/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "BJJDOC — BJJ Matches Strip UFC Stars Of Their 'Aura' Mighty Mouse Argues",
+      "url": "https://bjjdoc.com/2026/12/16/bjj-matches-strip-ufc-star-of-their-aura-mighty-mouse-argues/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Red Corner MMA en X — fragmento de la charla",
+      "url": "https://x.com/RedCorner_MMA/status/2132938009951797497",
+      "nivel": "C"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "quien-dijo",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "DEMETRIOUS JOHNSON · CON ARIEL HELWANI",
+        "titulo": "Competir seguido le quita el aura",
+        "subtitulo": "Mighty Mouse y el precio de estar en todas partes"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "La idea",
+        "texto": "Más plataformas para competir y ganar dinero. Pero la frecuencia tiene un costo: el aura."
+      },
+      {
+        "tipo": "cita",
+        "texto": "\"La única vez que puedes ver competir a Ilia Topuria es cuando compite en UFC.\"",
+        "autor": "Demetrious Johnson"
+      },
+      {
+        "tipo": "cita",
+        "texto": "\"Puede ser algo malo y puede ser algo bueno.\"",
+        "autor": "Demetrious Johnson"
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Ídolos todos los meses o cada combate un evento?",
+        "fuente": "Fuente: BJJEE / BJJDOC"
+      }
+    ]
+  },
+  "reel": {
+    "eco": "AURA",
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "Demetrious Johnson · con Ariel Helwani",
+        "texto": "*Mighty Mouse*: competir seguido mata el *aura*",
+        "voz": "Demetrious Johnson, Mighty Mouse, dice que competir tan seguido le quita el aura a los atletas."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Más eventos, más dinero… y menos *misterio*",
+        "voz": "Hoy hay más plataformas para competir y ganar dinero. Pero eso tiene un costo."
+      },
+      {
+        "tipo": "frase",
+        "texto": "A *Topuria* solo lo ves en UFC",
+        "voz": "Su ejemplo: a Ilia Topuria solo lo ves cuando compite en UFC."
+      },
+      {
+        "tipo": "frase",
+        "texto": "\"Puede ser *malo* y puede ser *bueno*\"",
+        "voz": "Aunque, según Johnson, puede ser algo malo y puede ser algo bueno."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Ídolos seguido o cada combate un *evento*?",
+        "voz": "¿Tú qué prefieres: ver a tus ídolos todo el tiempo o que cada combate sea un evento?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-19-ejercito-eeuu-patrocina-ufc-bjj",
+  "fecha": "2026-12-19",
+  "seccion": "news",
+  "titular": "El Ejército de EE. UU., patrocinador principal de UFC BJJ",
+  "bajada": "UFC anunció un acuerdo de marketing con el Ejército estadounidense que incluye todos los eventos de UFC BJJ.",
+  "cuerpo": "UFC sumó un patrocinador nuevo y llamativo: el **Ejército de Estados Unidos**.\n\nSegún publicaron **EssentiallySports** y el medio brasileño **Máquina do Esporte** el **16 de diciembre**, UFC anunció una alianza de marketing con el Ejército estadounidense que cubre eventos de MMA y también **UFC BJJ**.\n\nEn el grappling el papel es grande: según ambos medios, el Ejército será el patrocinador principal de **todos los eventos de UFC BJJ**. EssentiallySports lo describe como \"Event Title Partner for every BJJ event\" (socio que da nombre a cada evento de BJJ). Máquina do Esporte, en portugués: \"o Exército dos EUA será patrocinador principal de todos os eventos\".\n\nMáquina do Esporte añade que el patrocinio tendrá presencia en las transmisiones, en campañas y en redes sociales.",
+  "caption": "El Ejército de EE. UU. llega a UFC BJJ 🪖\n\nUFC anunció una alianza de marketing con el Ejército estadounidense que incluye MMA y UFC BJJ. En el grappling, será el patrocinador principal de todos los eventos, según EssentiallySports y Máquina do Esporte.\n\n¿Qué te parece ver al Ejército en el tatami?\n\nFuente: EssentiallySports, Máquina do Esporte",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#grappling",
+    "#ufcbjj",
+    "#ufc"
+  ],
+  "fuentes": [
+    {
+      "nombre": "EssentiallySports — U.S. Army becomes official UFC partner in landmark announcement",
+      "url": "https://www.essentiallysports.com/ufc-mma-news-u-s-army-becomes-official-ufc-partner-in-landmark-announcement/",
+      "nivel": "B"
+    },
+    {
+      "nombre": "Máquina do Esporte — UFC fecha acordo com Exército dos EUA",
+      "url": "https://maquinadoesporte.com.br/ufc/ufc-fecha-acordo-com-exercito-dos-eua-e-reforca-vinculo-com-governo-trump/",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "titular",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "UFC BJJ · PATROCINIO",
+        "titulo": "El Ejército de EE. UU. entra en UFC BJJ",
+        "subtitulo": "Patrocinador principal de todos sus eventos"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "El acuerdo",
+        "texto": "Alianza de marketing entre UFC y el Ejército estadounidense, para MMA y para UFC BJJ."
+      },
+      {
+        "tipo": "texto",
+        "titulo": "En el grappling",
+        "texto": "Será el patrocinador principal de todos los eventos de UFC BJJ."
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Dónde se verá",
+        "texto": "En las transmisiones, en campañas y en redes sociales."
+      },
+      {
+        "tipo": "cierre",
+        "texto": "¿Qué te parece ver al Ejército en el tatami?",
+        "fuente": "Fuente: EssentiallySports, Máquina do Esporte"
+      }
+    ]
+  },
+  "reel": {
+    "eco": "UFC BJJ",
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "UFC BJJ · nuevo patrocinador",
+        "texto": "El *Ejército de EE. UU.* llega a *UFC BJJ*",
+        "voz": "El Ejército de Estados Unidos llega a UFC BJJ."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Alianza de marketing con *UFC*",
+        "voz": "UFC anunció una alianza de marketing con el Ejército estadounidense."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Patrocinador principal de *todos* los eventos de UFC BJJ",
+        "voz": "En el grappling, será el patrocinador principal de todos los eventos de UFC BJJ."
+      },
+      {
+        "tipo": "frase",
+        "texto": "En las *transmisiones*, campañas y redes",
+        "voz": "Su marca estará en las transmisiones, en campañas y en redes sociales."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Ejército en el *tatami*?",
+        "voz": "¿Qué te parece ver al Ejército en el tatami?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ]
+  }
+}

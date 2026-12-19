@@ -1,0 +1,109 @@
+{
+  "id": "2026-12-19-reis-retiene-titulo-one-fn50",
+  "fecha": "2026-12-19",
+  "seccion": "results",
+  "titular": "Diogo Reis retiene su título de ONE ante Bebeto Oliveira",
+  "bajada": "Primera defensa superada: los tres jueces dieron ganador a \"Baby Shark\" tras 10 minutos en ONE Fight Night 50, en Bangkok.",
+  "cuerpo": "**Diogo \"Baby Shark\" Reis** sigue siendo campeón mundial de peso mosca de submission grappling de ONE Championship.\n\nEl **viernes 18 de diciembre**, en el co-main event de **ONE Fight Night 50** en el **Lumpinee Stadium de Bangkok**, Reis superó a **Bebeto Oliveira** en la primera defensa de su título. No hubo sumisión: el combate llegó a los **10 minutos** y, según la crónica oficial de ONE, los tres jueces coincidieron en darle la victoria al brasileño.\n\nEra una revancha. Reis y Oliveira ya se habían enfrentado en **2021**, en gi, y aquella vez también ganó Reis por puntos.\n\nCon este resultado, Reis queda **4-0 en ONE Championship**; ONE le atribuye un récord total de 100 victorias y 12 derrotas.\n\nSegún ONE, después del combate Reis dijo que quiere subir de categoría e ir a por un segundo título mundial de submission grappling en la organización.",
+  "caption": "Baby Shark sigue con el cinturón 🦈\n\nDiogo Reis retuvo el título mosca de submission grappling de ONE ante Bebeto Oliveira el viernes 18 de diciembre en ONE Fight Night 50, en Bangkok. Diez minutos y los tres jueces con él, en la revancha de su combate de 2021.\n\nAhora quiere subir de peso y un segundo título. ¿Le sale?\n\nFuente: ONE Championship",
+  "hashtags": [
+    "#bjj",
+    "#jiujitsu",
+    "#grappling",
+    "#onechampionship",
+    "#submissiongrappling"
+  ],
+  "fuentes": [
+    {
+      "nombre": "ONE Championship — Diogo Reis Defeats Bebeto Oliveira, Retains ONE Flyweight Submission Grappling World Title At ONE Fight Night 50",
+      "url": "https://www.onefc.com/news/diogo-reis-defeats-bebeto-oliveira-retains-one-flyweight-submission-grappling-world-title-at-one-fight-night-50/",
+      "nivel": "A"
+    },
+    {
+      "nombre": "ONE Championship — ONE Fight Night 50: Bravo Vs. Kouyate, resultados (cartelera y primera defensa de Reis)",
+      "url": "https://www.onefc.com/news/one-fight-night-50-bravo-vs-kouyate-results-and-highlights-for-every-match/",
+      "nivel": "A"
+    },
+    {
+      "nombre": "Yahoo Sports — reproducción de la crónica de ONE Championship",
+      "url": "https://sports.yahoo.com/mma/articles/diogo-reis-defeats-bebeto-oliveira-061655759.html",
+      "nivel": "B"
+    }
+  ],
+  "sensible": "no",
+  "carrusel": {
+    "plantilla": "titular",
+    "slides": [
+      {
+        "tipo": "portada",
+        "kicker": "ONE FIGHT NIGHT 50 · BANGKOK",
+        "titulo": "Reis retiene el título",
+        "subtitulo": "Primera defensa ante Bebeto Oliveira"
+      },
+      {
+        "tipo": "texto",
+        "titulo": "Cómo fue",
+        "texto": "10 minutos sin sumisión. Los tres jueces, con Reis."
+      },
+      {
+        "tipo": "texto",
+        "titulo": "La revancha",
+        "texto": "Ya se habían cruzado en 2021, en gi. También ganó Reis por puntos."
+      },
+      {
+        "tipo": "dato",
+        "numero": "4-0",
+        "texto": "récord de Diogo Reis en ONE Championship"
+      },
+      {
+        "tipo": "cierre",
+        "texto": "Quiere subir de peso y un segundo título. ¿Le sale?",
+        "fuente": "Fuente: ONE Championship"
+      }
+    ]
+  },
+  "reel": {
+    "eco": "BABY SHARK",
+    "escenas": [
+      {
+        "tipo": "gancho",
+        "kicker": "ONE Fight Night 50 · Bangkok",
+        "texto": "*Baby Shark* defiende su *cinturón*",
+        "voz": "Diogo Baby Shark Reis defendía por primera vez su título de ONE."
+      },
+      {
+        "tipo": "vs",
+        "a": "Diogo Reis",
+        "a_sub": "Campeón mosca de ONE",
+        "b": "Bebeto Oliveira",
+        "b_sub": "Retador",
+        "voz": "Enfrente, Bebeto Oliveira, al que ya había ganado en dos mil veintiuno."
+      },
+      {
+        "tipo": "dato",
+        "numero": "10",
+        "texto": "minutos de combate entre Reis y Oliveira, sin sumisión",
+        "voz": "Diez minutos y ninguna sumisión."
+      },
+      {
+        "tipo": "frase",
+        "texto": "Los tres jueces, con *Reis*",
+        "voz": "Los tres jueces le dieron la victoria a Reis, que retiene el cinturón."
+      },
+      {
+        "tipo": "dato",
+        "numero": "4-0",
+        "texto": "récord de Diogo Reis en ONE Championship",
+        "voz": "Sigue invicto en ONE: cuatro victorias, cero derrotas."
+      },
+      {
+        "tipo": "pregunta",
+        "texto": "¿Segundo *título* en otra categoría?",
+        "voz": "Ahora quiere subir de peso e ir por un segundo título. ¿Le sale?"
+      },
+      {
+        "tipo": "cierre"
+      }
+    ]
+  }
+}
